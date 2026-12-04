@@ -12,7 +12,7 @@ const rok = new Date().getFullYear();
       <a href={odkazy.apple}>Apple Podcasts</a>
       {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
     </nav>
-    <span class="paticka__copy">© {rok} Mimo kontext · Lukáš Koula &amp; Radek Moťka</span>
+    <p class="paticka__copy">Provozovatel: Lukáš Koula, IČO 05433835 · Stránky vytvořil <a href="https://lukaskoula.com">Lukáš Koula</a> · © {rok} Všechna práva vyhrazena</p>
   </div>
 </footer>
 
@@ -23,5 +23,5 @@ const rok = new Date().getFullYear();
   .paticka__odkazy { display: flex; flex-wrap: wrap; gap: 20px; }
   .paticka a:not(.logo) { color: #ddd; }
   .paticka a:hover { color: var(--bila); }
-  .paticka__copy { color: #bbb; }
+  .paticka__copy { color: #bbb; margin: 0; flex-basis: 100%; padding-top: 16px; border-top: 1px solid #333; }
 </style>

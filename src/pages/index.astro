@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Lomitka from '../components/Lomitka.astro';
 import YouTube from '../components/YouTube.astro';
-import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, sekundy, urlDilu, ytVideo, u } from '../data/podcast';
+import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, urlDilu, ytVideo, u } from '../data/podcast';
 
 const posledni = dily[0];
 const jsonLd = [{
@@ -36,16 +36,12 @@ const jsonLd = [{
           </div>
         </div>
 
-        <article class="nejnovejsi" data-yt-scope>
+        <article class="nejnovejsi">
           <YouTube id={posledni.youtubeId} nazev={posledni.nazev} />
           <span class="lbl">Nejnovější díl · Ep. {posledni.cislo} · {datumCz(posledni.datum)} · {posledni.delka}</span>
           <h2><a href={urlDilu(posledni)}>{posledni.nazev}</a></h2>
-          <ol class="kapitoly">
-            {posledni.kapitoly.map((k) => (
-              <li><a href={ytVideo(posledni, k.cas)} data-yt-start={sekundy(k.cas)}><span>{k.cas}</span>{k.nazev}</a></li>
-            ))}
-          </ol>
-          <a class="dalsi" href={urlDilu(posledni)}>Celý díl s přepisem →</a>
+          <p class="nejnovejsi__popis">{posledni.shrnuti}</p>
+          <a class="btn btn--cerna" href={urlDilu(posledni)}>Celý díl s přepisem</a>
         </article>
       </div>
     </section>
@@ -90,22 +86,14 @@ const jsonLd = [{
                   <span class="dil__meta">{datumCz(d.datum)} · {d.delka}{d.useCase[0] && <> · Use case: {d.useCase[0].nazev}</>}</span>
                 </span>
                 <span class="dil__temata">{d.temata.join(' · ')}</span>
-                <span class="dil__detail" aria-hidden="true">Detail</span>
+                <span class="dil__detail" aria-hidden="true">Více</span>
               </summary>
               <div class="dil__telo">
-                <div class="dil__sloupec">
-                  <span class="lbl">Kapitoly</span>
-                  <ol class="kapitoly">
-                    {d.kapitoly.map((k) => (
-                      <li><a href={ytVideo(d, k.cas)} target="_blank" rel="noopener"><span>{k.cas}</span>{k.nazev}</a></li>
-                    ))}
-                  </ol>
-                </div>
                 <div class="dil__sloupec">
                   <span class="lbl">O dílu</span>
                   <p>{d.shrnuti}</p>
                   {d.nastroje.length > 0 && <p class="dil__nastroje"><strong>Zmíněné nástroje:</strong> {d.nastroje.join(' · ')}</p>}
-                  <a class="dalsi" href={urlDilu(d)}>Celý díl s přepisem →</a>
+                  <a class="btn btn--cerna" href={urlDilu(d)}>Detail dílu s přepisem</a>
                 </div>
                 <div class="dil__sloupec">
                   <span class="lbl">Pustit díl</span>
@@ -124,35 +112,36 @@ const jsonLd = [{
       </div>
     </section>
 
-    <!-- USE CASE -->
+    <!-- USE CASE – jen z aktuálního dílu, ostatní jsou na stránkách dílů -->
     <section id="use-case" class="sekce sekce--seda">
       <div class="wrap stack">
         <div>
-          <h2 class="h2c"><Lomitka /> use case</h2>
-          <p class="podnadpis">Co jsme za ty díly reálně postavili – i s tím, co nefungovalo.</p>
+          <h2 class="h2c"><Lomitka /> use case z dílu {posledni.cislo}</h2>
+          <p class="podnadpis">Co jsme postavili v dílu „{posledni.nazev}“ – i s tím, co nefungovalo.</p>
         </div>
-        {vsechnyUseCase.length > 0 ? (
+        {posledni.useCase.length > 0 ? (
           <div class="tabulka">
             <table>
               <thead>
-                <tr><th scope="col">Use case</th><th scope="col">Kdo</th><th scope="col">Nástroje</th><th scope="col">Výsledek</th><th scope="col">Díl</th></tr>
+                <tr><th scope="col">Use case</th><th scope="col">Kdo</th><th scope="col">Nástroje</th><th scope="col">Výsledek</th><th scope="col">V dílu</th></tr>
               </thead>
               <tbody>
-                {vsechnyUseCase.map((uc) => (
+                {posledni.useCase.map((uc) => (
                   <tr>
                     <td class="uc__nazev">{uc.nazev}</td>
                     <td>{uc.kdo}</td>
                     <td>{uc.nastroje}</td>
                     <td>{uc.vysledek === 'povedlo' ? <strong>Povedlo se</strong> : <s class="slepa">Slepá cesta</s>}</td>
-                    <td><a href={u(`/dily/${uc.slug}/#use-case`)}>Ep. {uc.dil}{uc.cas && ` · ${uc.cas}`}</a></td>
+                    <td><a href={`${urlDilu(posledni)}#use-case`}>{uc.cas ? `od ${uc.cas}` : 'detail'}</a></td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         ) : (
-          <p>První use case přibudou s prvním dílem.</p>
+          <p>Use case z tohoto dílu doplníme.</p>
         )}
+        {dily.length > 1 && <a class="dalsi" href={u('/#dily')}>Use case ze starších dílů najdete na jejich stránkách →</a>}
       </div>
     </section>
 
@@ -177,27 +166,21 @@ const jsonLd = [{
       </div>
     </section>
 
-    <!-- NEWSLETTER + NÁVRH TÉMATU -->
+    <!-- NEWSLETTER + NÁVRH TÉMATU – zatím v přípravě (není kam odesílat) -->
     <section id="newsletter" class="sekce">
       <div class="wrap formulare">
-        <form class="karta karta--silna" data-form>
+        <div class="karta karta--silna">
+          <span class="stitek"><Lomitka /> v přípravě</span>
           <h3>Nový díl do mailu</h3>
-          <p>Odkazy na nástroje a use case z každého dílu, {frekvence}.</p>
-          <label for="email">E-mail</label>
-          <div class="radek">
-            <input id="email" name="email" type="email" class="vstup" placeholder="vas@email.cz" autocomplete="email" required />
-            <button class="btn btn--cerna" type="submit">Odebírat</button>
-          </div>
-          <p class="drobne">Odesláním souhlasíte se zasíláním e-mailů o nových dílech. Odhlásit se můžete kdykoli.</p>
-          <p class="zprava" role="status" hidden></p>
-        </form>
-        <form class="karta karta--seda" data-form>
-          <h3>Navrhni téma nebo pošli svůj use case</h3>
-          <label for="tema">O čem bychom měli mluvit?</label>
-          <textarea id="tema" name="tema" class="vstup" rows="3" required></textarea>
-          <button class="btn" type="submit">Odeslat návrh</button>
-          <p class="zprava" role="status" hidden></p>
-        </form>
+          <p>Odběr novinek e-mailem připravujeme. Do té doby odebírejte kanál na YouTube – o novém dílu se dozvíte jako první.</p>
+          <a class="btn btn--yt" href={`${odkazy.youtube}?sub_confirmation=1`}>Odebírat na YouTube</a>
+        </div>
+        <div class="karta karta--seda">
+          <span class="stitek"><Lomitka /> v přípravě</span>
+          <h3>Navrhni téma nebo přijď do podcastu</h3>
+          <p>Máte téma, svůj use case, nebo byste se chtěli zúčastnit podcastu jako host? Formulář připravujeme. Zatím nám napište do komentářů pod videem na YouTube.</p>
+          <a class="btn" href={odkazy.youtube}>Přejít na YouTube</a>
+        </div>
       </div>
     </section>
 </Base>
@@ -222,12 +205,6 @@ const jsonLd = [{
   }
   addEventListener('hashchange', otevritZHash); otevritZHash();
 
-  // Formuláře – zatím bez napojení
-  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((f) => f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const z = f.querySelector<HTMLElement>('.zprava');
-    if (z) { z.hidden = false; z.textContent = 'Formulář zatím není napojený – brzy spustíme.'; }
-  }));
 </script>
 
 <style>
@@ -247,10 +224,8 @@ const jsonLd = [{
   .nejnovejsi h2 a:hover { text-decoration: underline; }
   .dalsi { font-weight: 600; font-size: 15px; }
 
-  .kapitoly { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-  .kapitoly a { display: flex; gap: 12px; text-decoration: none; padding: 4px 0; }
-  .kapitoly a:hover { text-decoration: underline; }
-  .kapitoly span { color: var(--text-3); font-variant-numeric: tabular-nums; min-width: 3.2em; }
+  .nejnovejsi__popis { margin: 0; color: var(--text-2); }
+  .nejnovejsi .btn, .dil__sloupec .btn--cerna { align-self: flex-start; }
 
   .stack { display: flex; flex-direction: column; gap: 24px; }
 
@@ -319,11 +294,6 @@ const jsonLd = [{
   .karta--seda { border: 1px solid #ccc; background: var(--pozadi-2); }
   .karta h3 { margin: 0; font-size: 24px; }
   .karta p { margin: 0; color: var(--text-2); }
-  .karta label { font-size: 14px; font-weight: 600; }
-  .karta .btn { align-self: flex-start; }
-  .radek { display: flex; flex-wrap: wrap; gap: 10px; }
-  .radek .vstup { flex: 1 1 220px; width: auto; }
-  .drobne { font-size: 12px; }
-  .zprava { font-size: 14px; font-weight: 600; color: var(--cerna) !important; }
+  .karta .btn { align-self: flex-start; margin-top: 4px; }
 
 </style>
