@@ -65,10 +65,10 @@ const jsonLd: object[] = [
 ---
 <Base title={title} description={description} ogType="article" jsonLd={jsonLd}>
   <section class="sekce">
-    <div class="wrap stack">
+    <div class="wrap stack" data-yt-scope>
       <nav class="drobecky" aria-label="Drobečková navigace"><a href={u('/#dily')}>Díly</a><span aria-hidden="true">/</span><span>Ep. {d.cislo}</span></nav>
 
-      <div class="hlava" data-yt-scope>
+      <div class="hlava">
         <div class="hlava__video">
           <YouTube id={d.youtubeId} nazev={d.nazev} />
         </div>
@@ -81,18 +81,18 @@ const jsonLd: object[] = [
             <a class="btn" href={d.spotify || odkazy.spotify}>Spotify</a>
             <a class="btn" href={d.apple || odkazy.apple}>Apple Podcasts</a>
           </div>
-          {d.kapitoly.length > 0 && (
-            <div class="blok">
-              <h2 class="h3">Kapitoly</h2>
-              <ol class="kapitoly">
-                {d.kapitoly.map((k) => (
-                  <li><a href={ytVideo(d, k.cas)} data-yt-start={sekundy(k.cas)}><span>{k.cas}</span>{k.nazev}</a></li>
-                ))}
-              </ol>
-            </div>
-          )}
         </div>
       </div>
+      {d.kapitoly.length > 0 && (
+        <div class="blok">
+          <h2 class="h3">Kapitoly</h2>
+          <ol class="kapitoly">
+            {d.kapitoly.map((k) => (
+              <li><a href={ytVideo(d, k.cas)} data-yt-start={sekundy(k.cas)}><span>{k.cas}</span>{k.nazev}</a></li>
+            ))}
+          </ol>
+        </div>
+      )}
     </div>
   </section>
 
@@ -130,7 +130,10 @@ const jsonLd: object[] = [
     <div class="wrap prepis-wrap">
       <h2 class="h2c"><Lomitka /> přepis dílu</h2>
       {Prepis ? (
-        <div class="prepis"><Prepis /></div>
+        <details class="prepis-box" id="prepis-text">
+          <summary><span class="prepis-box__zavreno">Zobrazit celý přepis</span><span class="prepis-box__otevreno">Skrýt přepis</span></summary>
+          <div class="prepis"><Prepis /></div>
+        </details>
       ) : (
         <p class="prazdne">Přepis doplníme po vydání dílu.</p>
       )}
@@ -147,6 +150,12 @@ const jsonLd: object[] = [
   </section>
 </Base>
 
+<script>
+  // Odkaz #prepis nebo #prepis-text přepis rovnou rozbalí
+  const otevrit = () => { if (/^#prepis/.test(location.hash)) document.querySelector<HTMLDetailsElement>('#prepis-text')?.setAttribute('open', ''); };
+  addEventListener('hashchange', otevrit); otevrit();
+</script>
+
 <style>
   .stack { display: flex; flex-direction: column; gap: 24px; }
   .drobecky { display: flex; gap: 8px; font-size: 14px; color: var(--text-3); }
@@ -157,7 +166,8 @@ const jsonLd: object[] = [
   .platformy { display: flex; flex-wrap: wrap; gap: 10px; }
   .blok { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--linka); }
   .h3 { margin: 0; font-size: 18px; }
-  .kapitoly { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; font-size: 15px; }
+  .kapitoly { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: 40px; font-size: 15px; }
+  .kapitoly li { break-inside: avoid; }
   .kapitoly a { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px solid #eee; text-decoration: none; }
   .kapitoly a:hover { text-decoration: underline; }
   .kapitoly span { color: var(--text-3); font-variant-numeric: tabular-nums; min-width: 3.2em; }
@@ -180,6 +190,12 @@ const jsonLd: object[] = [
   .prepis :global(h2:first-child) { margin-top: 0; }
   .prepis :global(p) { margin: 0 0 14px; }
   .prepis :global(strong) { font-weight: 700; }
+  .prepis-box summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--cerna); border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
+  .prepis-box summary::-webkit-details-marker { display: none; }
+  .prepis-box summary:hover { background: var(--pozadi-2); }
+  .prepis-box[open] summary { margin-bottom: 28px; }
+  .prepis-box__otevreno, .prepis-box[open] .prepis-box__zavreno { display: none; }
+  .prepis-box[open] .prepis-box__otevreno { display: inline; }
   .prazdne { color: var(--text-3); margin: 0; }
 
   .dalsi-dily { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
