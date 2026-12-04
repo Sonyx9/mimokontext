@@ -36,7 +36,7 @@ export const dily: Dil[] = [
   {
     cislo: '01',
     slug: '01-nahradi-nas-ai',
-    nazev: 'Nahradí nás AI? A hřbitov našich AI projektů',
+    nazev: 'Kdo ručí za chyby AI? A kdy se vyplatí si appku postavit',
     datum: '2026-12-18', // ❓ datum vydání zatím odhad
     delka: '43 min',
     temata: ['AI & agenti', 'Vibe coding', 'Slepé uličky'],
