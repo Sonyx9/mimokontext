@@ -22,7 +22,8 @@ export type Dil = {
   spotify?: string;
   apple?: string;
   temata: string[];
-  shrnuti: string;
+  shrnuti: string; // krátký perex (seznam dílů, meta description)
+  popis?: string[]; // delší popis dílu na podstránce – odstavce
   kapitoly: Kapitola[];
   nastroje: string[];
   useCase: UseCase[];
@@ -39,7 +40,11 @@ export const dily: Dil[] = [
     datum: '2026-12-18', // ❓ datum vydání zatím odhad
     delka: '43 min', // ❓ po střihu upravit (i časy kapitol)
     temata: ['AI & agenti', 'Vibe coding', 'Slepé uličky'],
-    shrnuti: 'Nahradí nás AI? Co už dnes za nás dělá, proč na konci musí zůstat člověk a jestli je e-mail korporátní přežitek. V druhé půlce hřbitov našich AI projektů: AI nákupní košík, Moneydesk, Fakturoid a otázka, kdy se vyplatí aplikaci postavit a kdy zaplatit.',
+    shrnuti: 'Nahradí Tě AI? Co už dnes umělá inteligence dělá za nás, proč na konci musí zůstat člověk a jestli je e-mail v době AI agentů korporátní přežitek.',
+    popis: [
+      'Nahradí Tě AI? V prvním dílu podcastu Mimo kontext řešíme, co už dnes umělá inteligence dělá za nás, proč na konci každého řetězce musí zůstat člověk a jestli je e-mail v době AI agentů jen korporátní přežitek.',
+      'V druhé půlce otevíráme hřbitov našich AI projektů: AI nákupní košík, který napoprvé objednal 14 kg brambor, vlastní aplikace, které nakonec udělá líp Claude, a hlavně otázka, kdy se vyplatí aplikaci si postavit a kdy prostě zaplatit předplatné.',
+    ],
     kapitoly: [
       { cas: '00:00', nazev: 'Úvod: nahradí tě AI?' },
       { cas: '00:55', nazev: 'Co už AI nahrazuje a proč musí zůstat člověk v loopu' },

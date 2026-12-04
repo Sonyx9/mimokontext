@@ -96,8 +96,18 @@ const jsonLd: object[] = [
     </div>
   </section>
 
+  {d.popis && d.popis.length > 0 && (
+    <section class="sekce sekce--seda">
+      <div class="wrap prepis-wrap">
+        <h2 class="h2c"><Lomitka /> o dílu</h2>
+        <div class="popis">{d.popis.map((p) => <p>{p}</p>)}</div>
+        {d.nastroje.length > 0 && <p class="nastroje"><strong>Zmíněné nástroje:</strong> {d.nastroje.join(' · ')}</p>}
+      </div>
+    </section>
+  )}
+
   {d.useCase.length > 0 && (
-    <section id="use-case" class="sekce sekce--seda">
+    <section id="use-case" class="sekce">
       <div class="wrap stack">
         <h2 class="h2c"><Lomitka /> co jsme postavili</h2>
         <div class="use-case">
@@ -112,12 +122,11 @@ const jsonLd: object[] = [
             </article>
           ))}
         </div>
-        {d.nastroje.length > 0 && <p class="nastroje"><strong>Zmíněné nástroje:</strong> {d.nastroje.join(' · ')}</p>}
       </div>
     </section>
   )}
 
-  <section id="prepis" class="sekce">
+  <section id="prepis" class="sekce sekce--seda">
     <div class="wrap prepis-wrap">
       <h2 class="h2c"><Lomitka /> přepis dílu</h2>
       {Prepis ? (
@@ -161,6 +170,9 @@ const jsonLd: object[] = [
   .uc__meta { font-size: 14px !important; color: var(--text-3) !important; }
   .slepa { color: var(--text-3); }
   .nastroje { margin: 0; color: var(--text-2); }
+  .popis { font-size: 18px; line-height: 1.65; color: #222; }
+  .popis p { margin: 0 0 14px; }
+  .uc { background: var(--pozadi-2); }
 
   .prepis-wrap { display: flex; flex-direction: column; gap: 24px; max-width: calc(760px + 64px); }
   .prepis { font-size: 17px; line-height: 1.7; color: #222; }
