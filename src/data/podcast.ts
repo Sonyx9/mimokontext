@@ -5,11 +5,8 @@ export const odkazy = {
   youtube: 'https://www.youtube.com/@mimo-kontext',
   spotify: '#', // ❓ URL podcastu na Spotify
   apple: '#', // ❓ URL podcastu na Apple Podcasts
-  email: '', // ❓ kontaktní e-mail
+  email: 'lukas.koula@gmail.com', // kontakt (Navrhni téma → mailto)
 };
-
-// Formulář „Navrhni téma“ → Web3Forms → e-mail. Veřejný klíč (access key) z web3forms.com; prázdný = formulář „v přípravě“.
-export const web3formsKey = '';
 
 export const frekvence = 'každých 14 dní'; // ❓ 7 / 14 dní
 
