@@ -1,0 +1,37 @@
+# Mimo kontext – web podcastu
+
+Jednostránkový statický web v Astru (podle wireframu v Claude Design „Mimo kontext – wireframe webu“).
+
+## Spuštění
+
+```bash
+npm install      # jen poprvé
+npm run dev      # náhled na http://localhost:4321
+npm run build    # hotový web ve složce dist/ → nahrát na hosting
+```
+
+## Kde co upravit
+
+- **Obsah (díly, kapitoly, use case, hosté, odkazy na platformy):** `src/data/podcast.ts`
+  - nový díl = nová položka na začátek pole `dily`; `youtubeId` = ID videa z YouTube
+  - položky s `ukazka: true` jsou jen vzor pro kontrolu vzhledu – před spuštěním smazat
+- **Texty sekcí:** `src/pages/index.astro`
+- **Barvy a písmo:** `src/styles/global.css` (limetka `#C8F23A`, černá `#111`)
+- **Ikona lomítek (12B):** `src/components/Lomitka.astro`, favicon `public/favicon.svg`
+
+## Před spuštěním (❓ otevřené)
+
+- [ ] Smazat `<meta name="robots" content="noindex, nofollow">` v `src/layouts/Base.astro` – teď je web schválně neindexovaný
+- [ ] Doména → `site` v `astro.config.mjs`
+- [ ] Odkazy na YouTube, Spotify, Apple Podcasts a kontaktní e-mail (`odkazy` v `src/data/podcast.ts`)
+- [ ] Fotky hostitelů (pole `foto`, WebP, stejné pozadí a světlo) a odkazy na LinkedIn
+- [ ] Napojit formuláře (newsletter, návrh tématu) – teď jen ukážou hlášku „zatím není napojený“
+- [ ] Odkaz na zásady ochrany osobních údajů k newsletteru
+- [ ] Frekvence dílů (`frekvence`)
+
+## Technické poznámky
+
+- Video se načítá až po kliknutí (náhled + červené Play, pak přehrávač z youtube-nocookie.com) – stránka je rychlá.
+- Kapitoly nejnovějšího dílu přetočí video na daný čas; u ostatních dílů vedou na YouTube s časem.
+- Odkaz `#ep-01` rozbalí konkrétní díl.
+- Písma Inter a JetBrains Mono jsou přibalená (@fontsource), nic se nenačítá z Google Fonts.

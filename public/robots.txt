@@ -1,0 +1,4 @@
+# Web je zatím neveřejný – stránky mají <meta name="robots" content="noindex">.
+# Procházení je povolené schválně: kdyby bylo zakázané, roboti by noindex neviděli.
+User-agent: *
+Allow: /

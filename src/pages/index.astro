@@ -1,0 +1,413 @@
+---
+import Base from '../layouts/Base.astro';
+import Lomitka from '../components/Lomitka.astro';
+import YouTube from '../components/YouTube.astro';
+import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, sekundy } from '../data/podcast';
+
+const posledni = dily[0];
+const rok = new Date().getFullYear();
+const ytOdkaz = (d: typeof posledni, cas?: string) =>
+  d.youtubeId ? `https://www.youtube.com/watch?v=${d.youtubeId}${cas ? `&t=${sekundy(cas)}s` : ''}` : odkazy.youtube;
+---
+<Base
+  title="Mimo kontext – podcast o AI v reálné práci | Lukáš Koula & Radek Moťka"
+  description="Podcast o AI v reálné práci. 25 minut, jedno téma a pak to, co jsme za poslední dny s AI reálně postavili – i se slepými uličkami."
+>
+  <header class="hlavicka">
+    <div class="wrap hlavicka__in">
+      <a href="#" class="logo"><Lomitka /> mimo kontext</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" fill="none"></path></svg>
+      </button>
+      <nav id="menu" class="menu" aria-label="Hlavní menu">
+        <a href="#dily">Díly</a>
+        <a href="#use-case">Use case</a>
+        <a href="#kdo-mluvi">Kdo mluví</a>
+        <a href="#newsletter">Newsletter</a>
+        <a class="btn btn--cerna btn--male" href="#poslouchat">Poslouchat</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ÚVOD -->
+    <section id="poslouchat" class="sekce">
+      <div class="wrap hero">
+        <div class="hero__text">
+          <span class="stitek"><Lomitka /> podcast o AI v reálné práci · nový díl {frekvence}</span>
+          <h1>Mimo kontext</h1>
+          <p class="hero__claim">25 minut, jedno téma – a pak to, co jsme za poslední dny s AI reálně postavili. Včetně slepých uliček.</p>
+          <ul class="dukazy">
+            <li><strong>2 500+</strong><span>lidí proškolil v AI Radek</span></li>
+            <li><strong>25 min</strong><span>jeden díl, dvě poloviny</span></li>
+            <li><strong>{vsechnyUseCase.length}</strong><span>use case v knihovně</span></li>
+          </ul>
+          <div class="platformy">
+            <a class="btn btn--yt" href={odkazy.youtube}>Sledovat na YouTube</a>
+            <a class="btn" href={odkazy.spotify}>Spotify</a>
+            <a class="btn" href={odkazy.apple}>Apple Podcasts</a>
+          </div>
+        </div>
+
+        <article class="nejnovejsi">
+          <YouTube id={posledni.youtubeId} nazev={posledni.nazev} />
+          <span class="lbl">Nejnovější díl · Ep. {posledni.cislo} · {datumCz(posledni.datum)} · {posledni.delka}</span>
+          <h2>{posledni.nazev}</h2>
+          <ol class="kapitoly">
+            {posledni.kapitoly.map((k) => (
+              <li><a href={ytOdkaz(posledni, k.cas)} data-yt-start={sekundy(k.cas)}><span>{k.cas}</span>{k.nazev}</a></li>
+            ))}
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- JAK VYPADÁ DÍL -->
+    <section class="sekce sekce--seda">
+      <div class="wrap stack">
+        <h2 class="h2c"><Lomitka /> jak vypadá díl</h2>
+        <div class="osa">
+          <div class="osa__cast">
+            <span class="osa__cas">0:00 – 12:00</span>
+            <strong>Téma</strong>
+            <span>Jedno téma, dva pohledy – trenér AI a praktik z marketingu.</span>
+          </div>
+          <div class="osa__cast osa__cast--tmava">
+            <span class="osa__cas">12:00 – 25:00</span>
+            <strong>Co jsme postavili</strong>
+            <span>Use case z posledních dní – co nás posunulo a co byla slepá cesta.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÍLY -->
+    <section id="dily" class="sekce">
+      <div class="wrap stack">
+        <div class="dily__hlava">
+          <h2 class="h2c"><Lomitka /> díly</h2>
+          <div class="filtr" role="group" aria-label="Filtr podle tématu">
+            <button type="button" data-tema="" aria-pressed="true">Vše</button>
+            {temata.map((t) => <button type="button" data-tema={t} aria-pressed="false">{t}</button>)}
+          </div>
+        </div>
+
+        <div class="dily">
+          {dily.map((d, i) => (
+            <details id={`ep-${d.cislo}`} class="dil" data-temata={d.temata.join('|')} open={i === 0}>
+              <summary>
+                <span class="dil__cislo">{d.cislo}</span>
+                <span class="dil__hlavni">
+                  <span class="dil__nazev">{d.nazev}</span>
+                  <span class="dil__meta">{datumCz(d.datum)} · {d.delka}{d.useCase[0] && <> · Use case: {d.useCase[0].nazev}</>}</span>
+                </span>
+                <span class="dil__temata">{d.temata.join(' · ')}</span>
+                <span class="dil__detail" aria-hidden="true">Detail</span>
+              </summary>
+              <div class="dil__telo">
+                <div class="dil__sloupec">
+                  <span class="lbl">Kapitoly</span>
+                  <ol class="kapitoly">
+                    {d.kapitoly.map((k) => (
+                      <li><a href={ytOdkaz(d, k.cas)} target="_blank" rel="noopener"><span>{k.cas}</span>{k.nazev}</a></li>
+                    ))}
+                  </ol>
+                </div>
+                <div class="dil__sloupec">
+                  <span class="lbl">O dílu</span>
+                  <p>{d.shrnuti}</p>
+                  {d.nastroje.length > 0 && <p class="dil__nastroje"><strong>Zmíněné nástroje:</strong> {d.nastroje.join(' · ')}</p>}
+                </div>
+                <div class="dil__sloupec">
+                  <span class="lbl">Pustit díl</span>
+                  <YouTube id={d.youtubeId} nazev={d.nazev} male />
+                  <div class="platformy">
+                    <a class="btn btn--yt btn--male" href={ytOdkaz(d)}>YouTube</a>
+                    <a class="btn btn--male" href={d.spotify || odkazy.spotify}>Spotify</a>
+                    <a class="btn btn--male" href={d.apple || odkazy.apple}>Apple</a>
+                  </div>
+                </div>
+              </div>
+            </details>
+          ))}
+          <p class="dily__prazdne" hidden>V tomhle tématu zatím žádný díl není.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASE -->
+    <section id="use-case" class="sekce sekce--seda">
+      <div class="wrap stack">
+        <div>
+          <h2 class="h2c"><Lomitka /> use case</h2>
+          <p class="podnadpis">Co jsme za ty díly reálně postavili – i s tím, co nefungovalo.</p>
+        </div>
+        {vsechnyUseCase.length > 0 ? (
+          <div class="tabulka">
+            <table>
+              <thead>
+                <tr><th scope="col">Use case</th><th scope="col">Kdo</th><th scope="col">Nástroje</th><th scope="col">Výsledek</th><th scope="col">Díl</th></tr>
+              </thead>
+              <tbody>
+                {vsechnyUseCase.map((u) => (
+                  <tr>
+                    <td class="uc__nazev">{u.nazev}</td>
+                    <td>{u.kdo}</td>
+                    <td>{u.nastroje}</td>
+                    <td>{u.vysledek === 'povedlo' ? <strong>Povedlo se</strong> : <s class="slepa">Slepá cesta</s>}</td>
+                    <td><a href={`#ep-${u.dil}`}>Ep. {u.dil}{u.cas && ` · ${u.cas}`}</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p>První use case přibudou s prvním dílem.</p>
+        )}
+      </div>
+    </section>
+
+    <!-- KDO MLUVÍ -->
+    <section id="kdo-mluvi" class="sekce">
+      <div class="wrap stack">
+        <h2 class="h2c"><Lomitka /> kdo mluví</h2>
+        <div class="hoste">
+          {hoste.map((h) => (
+            <div class="host">
+              {h.foto
+                ? <img class="host__foto" src={h.foto} alt={h.jmeno} title={h.jmeno} width="224" height="224" loading="lazy" />
+                : <div class="host__foto host__foto--prazdne" aria-hidden="true">{h.jmeno.split(' ').map((s) => s[0]).join('')}</div>}
+              <div class="host__text">
+                <h3>{h.jmeno}</h3>
+                <p>{h.popis}</p>
+                <p class="host__odkazy"><a href={h.web}>{h.webLabel}</a><a href={h.linkedin}>LinkedIn</a></p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER + NÁVRH TÉMATU -->
+    <section id="newsletter" class="sekce">
+      <div class="wrap formulare">
+        <form class="karta karta--silna" data-form>
+          <h3>Nový díl do mailu</h3>
+          <p>Odkazy na nástroje a use case z každého dílu, {frekvence}.</p>
+          <label for="email">E-mail</label>
+          <div class="radek">
+            <input id="email" name="email" type="email" class="vstup" placeholder="vas@email.cz" autocomplete="email" required />
+            <button class="btn btn--cerna" type="submit">Odebírat</button>
+          </div>
+          <p class="drobne">Odesláním souhlasíte se zasíláním e-mailů o nových dílech. Odhlásit se můžete kdykoli.</p>
+          <p class="zprava" role="status" hidden></p>
+        </form>
+        <form class="karta karta--seda" data-form>
+          <h3>Navrhni téma nebo pošli svůj use case</h3>
+          <label for="tema">O čem bychom měli mluvit?</label>
+          <textarea id="tema" name="tema" class="vstup" rows="3" required></textarea>
+          <button class="btn" type="submit">Odeslat návrh</button>
+          <p class="zprava" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="paticka">
+    <div class="wrap paticka__in">
+      <span class="logo logo--svetle"><Lomitka /> mimo kontext</span>
+      <nav class="paticka__odkazy" aria-label="Kde poslouchat">
+        <a href={odkazy.youtube}>YouTube</a>
+        <a href={odkazy.spotify}>Spotify</a>
+        <a href={odkazy.apple}>Apple Podcasts</a>
+        {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
+      </nav>
+      <span class="paticka__copy">© {rok} Mimo kontext · Lukáš Koula &amp; Radek Moťka</span>
+    </div>
+  </footer>
+</Base>
+
+<script>
+  // Menu na mobilu
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('menu--otevrene', !open);
+  });
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    btn?.setAttribute('aria-expanded', 'false'); menu.classList.remove('menu--otevrene');
+  }));
+
+  // YouTube: náhled → přehrávač
+  function spustit(box: HTMLElement, start = 0) {
+    const id = box.dataset.yt;
+    const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
+    let frame = box.querySelector('iframe');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.title = 'Přehrávač YouTube';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      box.replaceChildren(frame);
+    }
+    frame.src = src;
+  }
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => spustit(box));
+  });
+  // Kapitoly nejnovějšího dílu přetočí video nahoře
+  document.querySelectorAll<HTMLAnchorElement>('.nejnovejsi [data-yt-start]').forEach((a) => {
+    const box = a.closest('.nejnovejsi')?.querySelector<HTMLElement>('[data-yt]');
+    if (!box) return;
+    a.addEventListener('click', (e) => { e.preventDefault(); spustit(box, Number(a.dataset.ytStart)); box.scrollIntoView({ block: 'nearest' }); });
+  });
+
+  // Filtr dílů
+  const filtr = document.querySelectorAll<HTMLButtonElement>('.filtr button');
+  const dilyEl = document.querySelectorAll<HTMLElement>('.dil');
+  const prazdne = document.querySelector<HTMLElement>('.dily__prazdne');
+  filtr.forEach((b) => b.addEventListener('click', () => {
+    filtr.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const t = b.dataset.tema || '';
+    let n = 0;
+    dilyEl.forEach((d) => { const ok = !t || (d.dataset.temata || '').split('|').includes(t); d.hidden = !ok; if (ok) n++; });
+    if (prazdne) prazdne.hidden = n > 0;
+  }));
+
+  // Odkaz #ep-xx díl rozbalí
+  function otevritZHash() {
+    const el = location.hash && document.querySelector<HTMLDetailsElement>(`details${CSS.escape(location.hash)}`);
+    if (el) { el.hidden = false; el.open = true; }
+  }
+  addEventListener('hashchange', otevritZHash); otevritZHash();
+
+  // Formuláře – zatím bez napojení
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const z = f.querySelector<HTMLElement>('.zprava');
+    if (z) { z.hidden = false; z.textContent = 'Formulář zatím není napojený – brzy spustíme.'; }
+  }));
+</script>
+
+<style>
+  /* hlavička */
+  .hlavicka { position: sticky; top: 0; z-index: 20; background: var(--bila); border-bottom: 1px solid var(--linka); }
+  .hlavicka__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .logo { display: inline-flex; align-items: center; gap: .4em; font-family: var(--mono); font-weight: 700; font-size: 20px; text-decoration: none; color: var(--cerna); }
+  .logo--svetle { color: var(--bila); font-size: 18px; }
+  .menu { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+  .menu a:not(.btn) { text-decoration: none; }
+  .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1.5px solid var(--cerna); border-radius: 8px; background: var(--bila); cursor: pointer; }
+  .menu-btn svg { width: 20px; height: 20px; }
+  @media (max-width: 860px) {
+    .logo { font-size: 17px; }
+    .hlavicka__in { min-height: 60px; }
+    .menu-btn { display: inline-flex; }
+    .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--bila); border-bottom: 1px solid var(--linka); padding: 8px 16px 16px; }
+    .menu--otevrene { display: flex; }
+    .menu a:not(.btn) { padding: 12px 0; border-bottom: 1px solid #eee; }
+    .menu .btn { margin-top: 12px; }
+  }
+
+  /* úvod */
+  .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: center; }
+  .hero__text { display: flex; flex-direction: column; gap: 20px; }
+  .hero h1 { margin: 0; font-size: clamp(44px, 6vw, 68px); line-height: 1; letter-spacing: -0.03em; font-weight: 800; }
+  .hero__claim { margin: 0; font-size: clamp(17px, 1.8vw, 20px); color: #333; max-width: 34em; }
+  .dukazy { list-style: none; margin: 0; padding: 16px 0; display: flex; flex-wrap: wrap; gap: 28px; border-top: 1px solid var(--linka); border-bottom: 1px solid var(--linka); }
+  .dukazy li { display: flex; flex-direction: column; gap: 2px; }
+  .dukazy strong { font-size: 28px; line-height: 1.1; }
+  .dukazy span { font-size: 13px; color: var(--text-3); }
+  .platformy { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nejnovejsi { border: 1.5px solid var(--cerna); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .nejnovejsi h2 { margin: 0; font-size: 24px; line-height: 1.25; }
+
+  .kapitoly { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .kapitoly a { display: flex; gap: 12px; text-decoration: none; padding: 4px 0; }
+  .kapitoly a:hover { text-decoration: underline; }
+  .kapitoly span { color: var(--text-3); font-variant-numeric: tabular-nums; min-width: 3.2em; }
+
+  .stack { display: flex; flex-direction: column; gap: 24px; }
+
+  /* časová osa */
+  .osa { display: grid; grid-template-columns: 12fr 13fr; border: 1.5px solid var(--cerna); border-radius: 10px; overflow: hidden; background: var(--bila); }
+  .osa__cast { padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); }
+  .osa__cast strong { font-size: 20px; color: var(--cerna); }
+  .osa__cast--tmava { background: var(--cerna); color: #ddd; }
+  .osa__cast--tmava strong { color: var(--bila); }
+  .osa__cas { font-size: 13px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 600px) { .osa { grid-template-columns: 1fr; } }
+
+  /* díly */
+  .dily__hlava { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .filtr { display: flex; flex-wrap: wrap; gap: 0 24px; }
+  .filtr button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; font: 400 15px var(--font); color: var(--text-3); cursor: pointer; }
+  .filtr button[aria-pressed='true'] { color: var(--cerna); font-weight: 700; border-bottom-color: var(--cerna); }
+  @media (max-width: 700px) { .filtr { flex-wrap: nowrap; overflow-x: auto; gap: 0 20px; width: 100%; } .filtr button { white-space: nowrap; } }
+
+  .dily { border-top: 1px solid #ccc; }
+  .dil { border-bottom: 1px solid #ccc; }
+  .dil summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 18px 0; cursor: pointer; }
+  .dil summary::-webkit-details-marker { display: none; }
+  .dil__cislo { font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--text-3); width: 52px; }
+  .dil__hlavni { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .dil__nazev { font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .dil__meta, .dil__temata { font-size: 14px; color: var(--text-3); }
+  .dil__detail { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--cerna); border-radius: 8px; font-size: 14px; font-weight: 600; }
+  .dil[open] .dil__detail { background: var(--cerna); color: var(--bila); }
+  .dil__telo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; padding: 4px 0 28px 72px; }
+  .dil__sloupec { display: flex; flex-direction: column; gap: 10px; }
+  .dil__sloupec p { margin: 0; font-size: 15px; color: var(--text-2); }
+  @media (max-width: 700px) {
+    .dil__telo { padding-left: 0; }
+    .dil__cislo { width: auto; font-size: 20px; }
+    .dil__temata { display: none; }
+    .dil__detail { display: none; }
+  }
+
+  /* use case */
+  .podnadpis { margin: 10px 0 0; font-size: 20px; font-weight: 700; }
+  .tabulka { overflow-x: auto; background: var(--bila); border: 1px solid #ccc; border-radius: 12px; }
+  table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; padding: 14px 18px; border-bottom: 1.5px solid var(--cerna); }
+  td { padding: 14px 18px; border-bottom: 1px solid #e5e5e5; color: var(--text-2); }
+  tr:last-child td { border-bottom: 0; }
+  .uc__nazev { font-weight: 600; color: var(--cerna); }
+  td strong { color: var(--cerna); }
+  .slepa { color: var(--text-3); }
+
+  /* hosté */
+  .hoste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+  .host { border: 1px solid #ccc; border-radius: 12px; padding: 24px; display: flex; gap: 20px; align-items: flex-start; }
+  .host__foto { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .host__foto--prazdne { background: #ececec; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-weight: 700; color: var(--text-3); }
+  .host__text { display: flex; flex-direction: column; gap: 8px; }
+  .host h3 { margin: 0; font-size: 22px; }
+  .host p { margin: 0; color: var(--text-2); }
+  .host__odkazy { display: flex; gap: 16px; font-size: 14px; }
+  @media (max-width: 480px) { .host { flex-direction: column; } }
+
+  /* formuláře */
+  .formulare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+  .karta { border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .karta--silna { border: 1.5px solid var(--cerna); }
+  .karta--seda { border: 1px solid #ccc; background: var(--pozadi-2); }
+  .karta h3 { margin: 0; font-size: 24px; }
+  .karta p { margin: 0; color: var(--text-2); }
+  .karta label { font-size: 14px; font-weight: 600; }
+  .karta .btn { align-self: flex-start; }
+  .radek { display: flex; flex-wrap: wrap; gap: 10px; }
+  .radek .vstup { flex: 1 1 220px; width: auto; }
+  .drobne { font-size: 12px; }
+  .zprava { font-size: 14px; font-weight: 600; color: var(--cerna) !important; }
+
+  /* patička */
+  .paticka { background: var(--cerna); color: var(--bila); padding: 40px 0; }
+  .paticka__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
+  .paticka__odkazy { display: flex; flex-wrap: wrap; gap: 20px; }
+  .paticka a { color: #ddd; }
+  .paticka a:hover { color: var(--bila); }
+  .paticka__copy { color: #bbb; }
+</style>

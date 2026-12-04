@@ -1,0 +1,34 @@
+---
+// Lehké vložení YouTube: do kliknutí jen náhled + červené Play (žádný iframe, rychlé načtení).
+// Po kliknutí se vloží přehrávač z youtube-nocookie.com. Kapitoly s data-yt-start ho přetočí na daný čas.
+interface Props { id?: string; nazev: string; male?: boolean }
+const { id, nazev, male = false } = Astro.props;
+---
+{id ? (
+  <div class:list={['yt', { 'yt--male': male }]} data-yt={id}>
+    <button type="button" class="yt__nahled" aria-label={`Přehrát video: ${nazev}`}>
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+      <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"></path></svg></span>
+    </button>
+  </div>
+) : (
+  <div class:list={['yt', 'yt--prazdne', { 'yt--male': male }]}>
+    <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"></path></svg></span>
+    <span class="yt__info">Video bude brzy na YouTube</span>
+  </div>
+)}
+
+<style>
+  .yt { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #1a1a1a; border-radius: 10px; overflow: hidden; }
+  .yt :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .yt__nahled { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; display: block; width: 100%; }
+  .yt__nahled img { width: 100%; height: 100%; object-fit: cover; }
+  .yt__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 68px; height: 48px; border-radius: 12px; background: #FF0000; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .yt__play svg { width: 20px; height: 20px; }
+  .yt__nahled:hover .yt__play, .yt__nahled:focus-visible .yt__play { background: #cc0000; }
+  .yt--prazdne { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .yt--prazdne .yt__play { position: static; transform: none; opacity: .5; }
+  .yt__info { color: #ccc; font-size: 14px; }
+  .yt--male .yt__play { width: 48px; height: 34px; border-radius: 9px; }
+  .yt--male .yt__play svg { width: 14px; height: 14px; }
+</style>

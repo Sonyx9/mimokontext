@@ -1,0 +1,12 @@
+---
+// Ikona 12B: limetkový čtvereček se dvěma černými kreslenými lomítky (sklon 22°).
+// Velikost se řídí font-size rodiče (1.15em), takže sedí k textu vedle.
+interface Props { velikost?: string }
+const { velikost } = Astro.props;
+---
+<span class="lomitka" aria-hidden="true" style={velikost ? `font-size:${velikost}` : undefined}><i></i><i></i></span>
+
+<style>
+  .lomitka { display: inline-flex; align-items: center; justify-content: center; gap: .08em; width: 1.15em; height: 1.15em; flex-shrink: 0; background: var(--limetka); border-radius: .16em; }
+  .lomitka i { display: block; width: .15em; height: .72em; background: var(--cerna); transform: skewX(-22deg); }
+</style>
