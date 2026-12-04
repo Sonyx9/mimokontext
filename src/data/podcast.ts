@@ -2,7 +2,7 @@
 // Položky s `ukazka: true` jsou jen vzorová data pro kontrolu vzhledu – před spuštěním smazat.
 
 export const odkazy = {
-  youtube: '#', // ❓ URL kanálu na YouTube
+  youtube: 'https://www.youtube.com/@mimo-kontext',
   spotify: '#', // ❓ URL podcastu na Spotify
   apple: '#', // ❓ URL podcastu na Apple Podcasts
   email: '', // ❓ kontaktní e-mail
@@ -14,6 +14,7 @@ export type Kapitola = { cas: string; nazev: string };
 export type UseCase = { nazev: string; kdo: string; nastroje: string; vysledek: 'povedlo' | 'slepa'; cas?: string };
 export type Dil = {
   cislo: string;
+  slug: string; // adresa podstránky /dily/{slug}/ – přepis leží v src/content/prepisy/{slug}.md
   nazev: string;
   datum: string; // ISO, např. 2026-12-18
   delka: string; // např. "25 min"
@@ -33,6 +34,7 @@ export const temata = ['AI & agenti', 'Vibe coding', 'Automatizace', 'Marketing'
 export const dily: Dil[] = [
   {
     cislo: '01',
+    slug: '01-rok-2026-v-ai',
     nazev: 'Rok 2026 v AI a co čekat v roce 2027',
     datum: '2026-12-18', // ❓ datum vydání zatím odhad
     delka: '25 min',
@@ -48,6 +50,7 @@ export const dily: Dil[] = [
   },
   {
     cislo: '00',
+    slug: '00-ukazka-vibe-coding',
     nazev: '[Ukázka] Vibe coding: kde to přestává fungovat',
     datum: '2026-12-04',
     delka: '25 min',
@@ -74,6 +77,11 @@ export const hoste = [
 ];
 
 // pomocné funkce
-export const vsechnyUseCase = dily.flatMap((d) => d.useCase.map((u) => ({ ...u, dil: d.cislo })));
+export const vsechnyUseCase = dily.flatMap((d) => d.useCase.map((u) => ({ ...u, dil: d.cislo, slug: d.slug })));
+// Odkaz v rámci webu – počítá s podsložkou na GitHub Pages (base v astro.config.mjs)
+export const u = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;
+export const urlDilu = (d: Dil) => u(`/dily/${d.slug}/`);
+export const ytVideo = (d: Dil, cas?: string) =>
+  d.youtubeId ? `https://www.youtube.com/watch?v=${d.youtubeId}${cas ? `&t=${sekundy(cas)}s` : ''}` : odkazy.youtube;
 export const datumCz = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
 export const sekundy = (cas: string) => cas.split(':').reduce((s, x) => s * 60 + Number(x), 0);

@@ -2,34 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Lomitka from '../components/Lomitka.astro';
 import YouTube from '../components/YouTube.astro';
-import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, sekundy } from '../data/podcast';
+import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, sekundy, urlDilu, ytVideo, u } from '../data/podcast';
 
 const posledni = dily[0];
-const rok = new Date().getFullYear();
-const ytOdkaz = (d: typeof posledni, cas?: string) =>
-  d.youtubeId ? `https://www.youtube.com/watch?v=${d.youtubeId}${cas ? `&t=${sekundy(cas)}s` : ''}` : odkazy.youtube;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'PodcastSeries', name: 'Mimo kontext', inLanguage: 'cs',
+  description: 'Podcast o AI v reálné práci.', sameAs: [odkazy.youtube],
+  author: [{ '@type': 'Person', name: 'Lukáš Koula' }, { '@type': 'Person', name: 'Radek Moťka' }],
+}];
 ---
 <Base
   title="Mimo kontext – podcast o AI v reálné práci | Lukáš Koula & Radek Moťka"
   description="Podcast o AI v reálné práci. 25 minut, jedno téma a pak to, co jsme za poslední dny s AI reálně postavili – i se slepými uličkami."
+  jsonLd={jsonLd}
 >
-  <header class="hlavicka">
-    <div class="wrap hlavicka__in">
-      <a href="#" class="logo"><Lomitka /> mimo kontext</a>
-      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" fill="none"></path></svg>
-      </button>
-      <nav id="menu" class="menu" aria-label="Hlavní menu">
-        <a href="#dily">Díly</a>
-        <a href="#use-case">Use case</a>
-        <a href="#kdo-mluvi">Kdo mluví</a>
-        <a href="#newsletter">Newsletter</a>
-        <a class="btn btn--cerna btn--male" href="#poslouchat">Poslouchat</a>
-      </nav>
-    </div>
-  </header>
 
-  <main>
     <!-- ÚVOD -->
     <section id="poslouchat" class="sekce">
       <div class="wrap hero">
@@ -49,15 +36,16 @@ const ytOdkaz = (d: typeof posledni, cas?: string) =>
           </div>
         </div>
 
-        <article class="nejnovejsi">
+        <article class="nejnovejsi" data-yt-scope>
           <YouTube id={posledni.youtubeId} nazev={posledni.nazev} />
           <span class="lbl">Nejnovější díl · Ep. {posledni.cislo} · {datumCz(posledni.datum)} · {posledni.delka}</span>
-          <h2>{posledni.nazev}</h2>
+          <h2><a href={urlDilu(posledni)}>{posledni.nazev}</a></h2>
           <ol class="kapitoly">
             {posledni.kapitoly.map((k) => (
-              <li><a href={ytOdkaz(posledni, k.cas)} data-yt-start={sekundy(k.cas)}><span>{k.cas}</span>{k.nazev}</a></li>
+              <li><a href={ytVideo(posledni, k.cas)} data-yt-start={sekundy(k.cas)}><span>{k.cas}</span>{k.nazev}</a></li>
             ))}
           </ol>
+          <a class="dalsi" href={urlDilu(posledni)}>Celý díl s přepisem →</a>
         </article>
       </div>
     </section>
@@ -109,7 +97,7 @@ const ytOdkaz = (d: typeof posledni, cas?: string) =>
                   <span class="lbl">Kapitoly</span>
                   <ol class="kapitoly">
                     {d.kapitoly.map((k) => (
-                      <li><a href={ytOdkaz(d, k.cas)} target="_blank" rel="noopener"><span>{k.cas}</span>{k.nazev}</a></li>
+                      <li><a href={ytVideo(d, k.cas)} target="_blank" rel="noopener"><span>{k.cas}</span>{k.nazev}</a></li>
                     ))}
                   </ol>
                 </div>
@@ -117,12 +105,13 @@ const ytOdkaz = (d: typeof posledni, cas?: string) =>
                   <span class="lbl">O dílu</span>
                   <p>{d.shrnuti}</p>
                   {d.nastroje.length > 0 && <p class="dil__nastroje"><strong>Zmíněné nástroje:</strong> {d.nastroje.join(' · ')}</p>}
+                  <a class="dalsi" href={urlDilu(d)}>Celý díl s přepisem →</a>
                 </div>
                 <div class="dil__sloupec">
                   <span class="lbl">Pustit díl</span>
                   <YouTube id={d.youtubeId} nazev={d.nazev} male />
                   <div class="platformy">
-                    <a class="btn btn--yt btn--male" href={ytOdkaz(d)}>YouTube</a>
+                    <a class="btn btn--yt btn--male" href={ytVideo(d)}>YouTube</a>
                     <a class="btn btn--male" href={d.spotify || odkazy.spotify}>Spotify</a>
                     <a class="btn btn--male" href={d.apple || odkazy.apple}>Apple</a>
                   </div>
@@ -149,13 +138,13 @@ const ytOdkaz = (d: typeof posledni, cas?: string) =>
                 <tr><th scope="col">Use case</th><th scope="col">Kdo</th><th scope="col">Nástroje</th><th scope="col">Výsledek</th><th scope="col">Díl</th></tr>
               </thead>
               <tbody>
-                {vsechnyUseCase.map((u) => (
+                {vsechnyUseCase.map((uc) => (
                   <tr>
-                    <td class="uc__nazev">{u.nazev}</td>
-                    <td>{u.kdo}</td>
-                    <td>{u.nastroje}</td>
-                    <td>{u.vysledek === 'povedlo' ? <strong>Povedlo se</strong> : <s class="slepa">Slepá cesta</s>}</td>
-                    <td><a href={`#ep-${u.dil}`}>Ep. {u.dil}{u.cas && ` · ${u.cas}`}</a></td>
+                    <td class="uc__nazev">{uc.nazev}</td>
+                    <td>{uc.kdo}</td>
+                    <td>{uc.nastroje}</td>
+                    <td>{uc.vysledek === 'povedlo' ? <strong>Povedlo se</strong> : <s class="slepa">Slepá cesta</s>}</td>
+                    <td><a href={u(`/dily/${uc.slug}/#use-case`)}>Ep. {uc.dil}{uc.cas && ` · ${uc.cas}`}</a></td>
                   </tr>
                 ))}
               </tbody>
@@ -211,59 +200,9 @@ const ytOdkaz = (d: typeof posledni, cas?: string) =>
         </form>
       </div>
     </section>
-  </main>
-
-  <footer class="paticka">
-    <div class="wrap paticka__in">
-      <span class="logo logo--svetle"><Lomitka /> mimo kontext</span>
-      <nav class="paticka__odkazy" aria-label="Kde poslouchat">
-        <a href={odkazy.youtube}>YouTube</a>
-        <a href={odkazy.spotify}>Spotify</a>
-        <a href={odkazy.apple}>Apple Podcasts</a>
-        {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
-      </nav>
-      <span class="paticka__copy">© {rok} Mimo kontext · Lukáš Koula &amp; Radek Moťka</span>
-    </div>
-  </footer>
 </Base>
 
 <script>
-  // Menu na mobilu
-  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
-  const menu = document.getElementById('menu');
-  btn?.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    menu?.classList.toggle('menu--otevrene', !open);
-  });
-  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
-    btn?.setAttribute('aria-expanded', 'false'); menu.classList.remove('menu--otevrene');
-  }));
-
-  // YouTube: náhled → přehrávač
-  function spustit(box: HTMLElement, start = 0) {
-    const id = box.dataset.yt;
-    const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
-    let frame = box.querySelector('iframe');
-    if (!frame) {
-      frame = document.createElement('iframe');
-      frame.title = 'Přehrávač YouTube';
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      box.replaceChildren(frame);
-    }
-    frame.src = src;
-  }
-  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
-    box.querySelector('button')?.addEventListener('click', () => spustit(box));
-  });
-  // Kapitoly nejnovějšího dílu přetočí video nahoře
-  document.querySelectorAll<HTMLAnchorElement>('.nejnovejsi [data-yt-start]').forEach((a) => {
-    const box = a.closest('.nejnovejsi')?.querySelector<HTMLElement>('[data-yt]');
-    if (!box) return;
-    a.addEventListener('click', (e) => { e.preventDefault(); spustit(box, Number(a.dataset.ytStart)); box.scrollIntoView({ block: 'nearest' }); });
-  });
-
   // Filtr dílů
   const filtr = document.querySelectorAll<HTMLButtonElement>('.filtr button');
   const dilyEl = document.querySelectorAll<HTMLElement>('.dil');
@@ -292,25 +231,6 @@ const ytOdkaz = (d: typeof posledni, cas?: string) =>
 </script>
 
 <style>
-  /* hlavička */
-  .hlavicka { position: sticky; top: 0; z-index: 20; background: var(--bila); border-bottom: 1px solid var(--linka); }
-  .hlavicka__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
-  .logo { display: inline-flex; align-items: center; gap: .4em; font-family: var(--mono); font-weight: 700; font-size: 20px; text-decoration: none; color: var(--cerna); }
-  .logo--svetle { color: var(--bila); font-size: 18px; }
-  .menu { display: flex; align-items: center; gap: 28px; font-size: 15px; }
-  .menu a:not(.btn) { text-decoration: none; }
-  .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1.5px solid var(--cerna); border-radius: 8px; background: var(--bila); cursor: pointer; }
-  .menu-btn svg { width: 20px; height: 20px; }
-  @media (max-width: 860px) {
-    .logo { font-size: 17px; }
-    .hlavicka__in { min-height: 60px; }
-    .menu-btn { display: inline-flex; }
-    .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--bila); border-bottom: 1px solid var(--linka); padding: 8px 16px 16px; }
-    .menu--otevrene { display: flex; }
-    .menu a:not(.btn) { padding: 12px 0; border-bottom: 1px solid #eee; }
-    .menu .btn { margin-top: 12px; }
-  }
-
   /* úvod */
   .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 48px; align-items: center; }
   .hero__text { display: flex; flex-direction: column; gap: 20px; }
@@ -323,6 +243,9 @@ const ytOdkaz = (d: typeof posledni, cas?: string) =>
   .platformy { display: flex; flex-wrap: wrap; gap: 10px; }
   .nejnovejsi { border: 1.5px solid var(--cerna); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
   .nejnovejsi h2 { margin: 0; font-size: 24px; line-height: 1.25; }
+  .nejnovejsi h2 a { text-decoration: none; }
+  .nejnovejsi h2 a:hover { text-decoration: underline; }
+  .dalsi { font-weight: 600; font-size: 15px; }
 
   .kapitoly { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
   .kapitoly a { display: flex; gap: 12px; text-decoration: none; padding: 4px 0; }
@@ -403,11 +326,4 @@ const ytOdkaz = (d: typeof posledni, cas?: string) =>
   .drobne { font-size: 12px; }
   .zprava { font-size: 14px; font-weight: 600; color: var(--cerna) !important; }
 
-  /* patička */
-  .paticka { background: var(--cerna); color: var(--bila); padding: 40px 0; }
-  .paticka__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
-  .paticka__odkazy { display: flex; flex-wrap: wrap; gap: 20px; }
-  .paticka a { color: #ddd; }
-  .paticka a:hover { color: var(--bila); }
-  .paticka__copy { color: #bbb; }
 </style>

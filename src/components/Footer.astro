@@ -1,0 +1,27 @@
+---
+import Lomitka from './Lomitka.astro';
+import { odkazy, u } from '../data/podcast';
+const rok = new Date().getFullYear();
+---
+<footer class="paticka">
+  <div class="wrap paticka__in">
+    <a href={u('/')} class="logo"><Lomitka /> mimo kontext</a>
+    <nav class="paticka__odkazy" aria-label="Kde poslouchat">
+      <a href={odkazy.youtube}>YouTube</a>
+      <a href={odkazy.spotify}>Spotify</a>
+      <a href={odkazy.apple}>Apple Podcasts</a>
+      {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
+    </nav>
+    <span class="paticka__copy">© {rok} Mimo kontext · Lukáš Koula &amp; Radek Moťka</span>
+  </div>
+</footer>
+
+<style>
+  .paticka { background: var(--cerna); color: var(--bila); padding: 40px 0; }
+  .paticka__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
+  .logo { display: inline-flex; align-items: center; gap: .4em; font-family: var(--mono); font-weight: 700; font-size: 18px; color: var(--bila); text-decoration: none; }
+  .paticka__odkazy { display: flex; flex-wrap: wrap; gap: 20px; }
+  .paticka a:not(.logo) { color: #ddd; }
+  .paticka a:hover { color: var(--bila); }
+  .paticka__copy { color: #bbb; }
+</style>

@@ -5,9 +5,12 @@ import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { u } from '../data/podcast';
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; ogType?: string; jsonLd?: object[] }
+const { title, description, ogType = 'website', jsonLd = [] } = Astro.props;
 ---
 <!doctype html>
 <html lang="cs">
@@ -18,14 +21,61 @@ const { title, description } = Astro.props;
   <meta name="description" content={description} />
   <!-- Zatím neindexovat. Před spuštěním smazat. -->
   <meta name="robots" content="noindex, nofollow" />
-  <meta property="og:type" content="website" />
+  {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+  <meta property="og:type" content={ogType} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:locale" content="cs_CZ" />
+  <meta property="og:site_name" content="Mimo kontext" />
   <meta name="theme-color" content="#111111" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body>
-  <slot />
+  <Header />
+  <main>
+    <slot />
+  </main>
+  <Footer />
 </body>
 </html>
+
+<script>
+  // Menu na mobilu
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.getElementById('menu');
+  const zavrit = () => { btn?.setAttribute('aria-expanded', 'false'); menu?.classList.remove('menu--otevrene'); };
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('menu--otevrene', !open);
+  });
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', zavrit));
+
+  // YouTube: náhled → přehrávač
+  function spustit(box: HTMLElement, start = 0) {
+    const src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`;
+    let frame = box.querySelector('iframe');
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.title = 'Přehrávač YouTube';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      box.replaceChildren(frame);
+    }
+    frame.src = src;
+  }
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => spustit(box));
+  });
+  // Kapitoly přetočí video ve stejném bloku (data-yt-scope); bez videa vedou na YouTube
+  document.querySelectorAll<HTMLAnchorElement>('[data-yt-start]').forEach((a) => {
+    const box = a.closest('[data-yt-scope]')?.querySelector<HTMLElement>('[data-yt]');
+    if (!box) return;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      spustit(box, Number(a.dataset.ytStart));
+      box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  });
+</script>
