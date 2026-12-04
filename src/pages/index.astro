@@ -164,7 +164,7 @@ const jsonLd = [{
           {hoste.map((h) => (
             <div class="host">
               {h.foto
-                ? <img class="host__foto" src={h.foto} alt={h.jmeno} title={h.jmeno} width="224" height="224" loading="lazy" />
+                ? <img class="host__foto" src={u(`/${h.foto}`)} alt={h.jmeno} title={h.jmeno} width="224" height="224" loading="lazy" />
                 : <div class="host__foto host__foto--prazdne" aria-hidden="true">{h.jmeno.split(' ').map((s) => s[0]).join('')}</div>}
               <div class="host__text">
                 <h3>{h.jmeno}</h3>
