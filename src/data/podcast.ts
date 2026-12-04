@@ -8,6 +8,9 @@ export const odkazy = {
   email: '', // ❓ kontaktní e-mail
 };
 
+// Formulář „Navrhni téma“ → Web3Forms → e-mail. Veřejný klíč (access key) z web3forms.com; prázdný = formulář „v přípravě“.
+export const web3formsKey = '';
+
 export const frekvence = 'každých 14 dní'; // ❓ 7 / 14 dní
 
 export type Kapitola = { cas: string; nazev: string };

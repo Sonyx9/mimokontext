@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Lomitka from '../components/Lomitka.astro';
 import YouTube from '../components/YouTube.astro';
-import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, urlDilu, ytVideo, u } from '../data/podcast';
+import { dily, hoste, temata, odkazy, frekvence, web3formsKey, vsechnyUseCase, datumCz, urlDilu, ytVideo, u } from '../data/podcast';
 
 const posledni = dily[0];
 const jsonLd = [{
@@ -176,10 +176,38 @@ const jsonLd = [{
           <a class="btn btn--yt" href={`${odkazy.youtube}?sub_confirmation=1`}>Odebírat na YouTube</a>
         </div>
         <div class="karta karta--seda">
-          <span class="stitek"><Lomitka /> v přípravě</span>
-          <h3>Navrhni téma nebo přijď do podcastu</h3>
-          <p>Máte téma, svůj use case, nebo byste se chtěli zúčastnit podcastu jako host? Formulář připravujeme. Zatím nám napište do komentářů pod videem na YouTube.</p>
-          <a class="btn" href={odkazy.youtube}>Přejít na YouTube</a>
+          {web3formsKey ? (
+            <>
+              <h3>Navrhni téma nebo přijď do podcastu</h3>
+              <p>Máte téma, svůj use case, nebo byste se chtěli zúčastnit jako host? Napište nám.</p>
+              <form class="formular" id="navrh" novalidate>
+                <input type="hidden" name="access_key" value={web3formsKey} />
+                <input type="hidden" name="subject" value="Mimo kontext – zpráva z webu" />
+                <input type="hidden" name="from_name" value="Web Mimo kontext" />
+                <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <label>Co posíláte
+                  <select class="vstup" name="typ">
+                    <option>Návrh tématu</option>
+                    <option>Můj use case</option>
+                    <option>Chci do podcastu</option>
+                  </select>
+                </label>
+                <label>Jméno<input class="vstup" name="jmeno" autocomplete="name" required /></label>
+                <label>E-mail<input class="vstup" type="email" name="email" autocomplete="email" required /></label>
+                <label>Zpráva<textarea class="vstup" name="zprava" rows="4" required></textarea></label>
+                <p class="formular__pozn">E-mail použijeme jen k odpovědi na vaši zprávu.</p>
+                <button class="btn btn--cerna" type="submit">Odeslat</button>
+                <p class="formular__stav" role="status" aria-live="polite"></p>
+              </form>
+            </>
+          ) : (
+            <>
+              <span class="stitek"><Lomitka /> v přípravě</span>
+              <h3>Navrhni téma nebo přijď do podcastu</h3>
+              <p>Máte téma, svůj use case, nebo byste se chtěli zúčastnit podcastu jako host? Formulář připravujeme. Zatím nám napište do komentářů pod videem na YouTube.</p>
+              <a class="btn" href={odkazy.youtube}>Přejít na YouTube</a>
+            </>
+          )}
         </div>
       </div>
     </section>
@@ -204,6 +232,23 @@ const jsonLd = [{
     if (el) { el.hidden = false; el.open = true; }
   }
   addEventListener('hashchange', otevritZHash); otevritZHash();
+
+  // Formulář Navrhni téma → Web3Forms
+  const form = document.querySelector<HTMLFormElement>('#navrh');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const stav = form.querySelector<HTMLElement>('.formular__stav')!;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const btn = form.querySelector<HTMLButtonElement>('button')!;
+    btn.disabled = true; stav.textContent = 'Odesílám…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const j = await r.json();
+      if (!j.success) throw new Error(j.message);
+      form.reset(); stav.textContent = 'Díky, zpráva dorazila. Ozveme se.';
+    } catch { stav.textContent = 'Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám napište pod video na YouTube.'; }
+    btn.disabled = false;
+  });
 
 </script>
 
@@ -295,5 +340,10 @@ const jsonLd = [{
   .karta h3 { margin: 0; font-size: 24px; }
   .karta p { margin: 0; color: var(--text-2); }
   .karta .btn { align-self: flex-start; margin-top: 4px; }
+  .formular { display: flex; flex-direction: column; gap: 12px; }
+  .formular label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .karta .formular__pozn { font-size: 13px; color: var(--text-3); }
+  .karta .formular__stav { font-size: 14px; font-weight: 600; color: var(--cerna); }
+  .formular__stav:empty { display: none; }
 
 </style>
