@@ -5,7 +5,7 @@
 # Doplnit: jména mluvčích (**[čas] Lukáš:**). Mezinadpisy = kapitoly dílu.
 ---
 
-## Úvod: nahradí nás AI?
+## Úvod: nahradí tě AI?
 
 **[00:00]** Tak, Radku, co myslíš? Nahradí tě AI? Stejně jako tady našeho speakera? Čau. No, já si myslím, že nás nahradí. Zrovna nás dva. A asi myslím, že během pár let to máme jako za sebou, no. Asi není jako na co čekat. Jo, já vás tady vítám. Tohle je Radek, můj kolega, je to AI lektor. Já jsem Lukáš a věnuju se marketingu, e-shopům, webům. Takže jak používáte AI v praxi. A dneska se budeme bavit, jak už jsme naznačili v úvodu, jestli nás AI nahradí a v případě, v čem nás AI nahrazuje. Jak Radek zmínil, tak jeho už nahrazuje. Mě už začíná taky, ale spíš já ji využívám pro to, abych mohl být nahrazený. Jak to máš ty?
 

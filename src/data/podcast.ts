@@ -41,7 +41,7 @@ export const dily: Dil[] = [
     temata: ['AI & agenti', 'Vibe coding', 'Slepé uličky'],
     shrnuti: 'Nahradí nás AI? Co už dnes za nás dělá, proč na konci musí zůstat člověk a jestli je e-mail korporátní přežitek. V druhé půlce hřbitov našich AI projektů: AI nákupní košík, Moneydesk, Fakturoid a otázka, kdy se vyplatí aplikaci postavit a kdy zaplatit.',
     kapitoly: [
-      { cas: '00:00', nazev: 'Úvod: nahradí nás AI?' },
+      { cas: '00:00', nazev: 'Úvod: nahradí tě AI?' },
       { cas: '00:55', nazev: 'Co už AI nahrazuje a proč musí zůstat člověk v loopu' },
       { cas: '04:06', nazev: 'Odklikávání agentů a e-mail, který odešel manželce' },
       { cas: '06:55', nazev: 'Je e-mail korporátní přežitek?' },
