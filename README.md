@@ -12,7 +12,7 @@ npm run build    # hotový web ve složce dist/ → nahrát na hosting
 
 ## Kde co upravit
 
-- **Zveřejnění dílu:** pole `zverejneni` – do té doby díl nemá podstránku ani odkazy na ni. Web se musí po tom čase přestavět: přidat `cron` do `.github/workflows/deploy.yml` (nebo ručně Actions → Run workflow).
+- **Zveřejnění dílu:** pole `zverejneni` – do té doby je na adrese dílu jen předběžná stránka „připravujeme“ (noindex, bez obsahu) a z webu na ni nevede odkaz. Web se musí po tom čase přestavět: přidat `cron` do `.github/workflows/deploy.yml` (nebo ručně Actions → Run workflow).
 - **Obsah (díly, kapitoly, use case, hosté, odkazy na platformy):** `src/data/podcast.ts`
   - nový díl = nová položka na začátek pole `dily`; `youtubeId` = ID videa z YouTube
   - položky s `ukazka: true` jsou jen vzor pro kontrolu vzhledu – před spuštěním smazat

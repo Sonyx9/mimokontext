@@ -40,7 +40,7 @@ export const dily: Dil[] = [
     youtubeId: 'YRVvaLZGeJM',
     nazev: 'Vibe coding hřbitov: AI appky, které nakonec udělal líp Claude',
     datum: '2026-12-08',
-    zverejneni: '2026-12-08T10:00:00+01:00', // podstránka dílu až od 8. 12. 10:00 – web se v tu dobu sám přestaví (.github/workflows/deploy.yml, cron)
+    zverejneni: '2026-12-08T10:00:00+01:00', // do 8. 12. 10:00 má díl jen předběžnou stránku „připravujeme“ (noindex) a z HP na ni nevede odkaz – web se v tu dobu sám přestaví (.github/workflows/deploy.yml, cron)
     delka: '43 min',
     temata: ['AI & agenti', 'Vibe coding', 'Slepé uličky'],
     shrnuti: 'Nahradí Tě AI? Co už dnes umělá inteligence dělá za nás, proč na konci musí zůstat člověk a jestli je e-mail v době AI agentů korporátní přežitek.',

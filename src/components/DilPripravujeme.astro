@@ -1,0 +1,33 @@
+---
+// Předběžná stránka dílu, který ještě nevyšel (vydano = false).
+// Adresa nesmí vracet 404, ale obsah dílu tu ještě není a stránka se neindexuje.
+import Base from '../layouts/Base.astro';
+import Lomitka from './Lomitka.astro';
+import { odkazy, u, type Dil } from '../data/podcast';
+
+const { d } = Astro.props as { d: Dil };
+const kdy = new Date(d.zverejneni ?? `${d.datum}T00:00:00+01:00`);
+const datum = kdy.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'Europe/Prague' });
+const cas = kdy.toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' });
+const sCasem = d.zverejneni ? `${datum} v ${cas}` : datum;
+---
+<Base title={`Díl ${d.cislo} připravujeme | Mimo kontext`} description={`Díl ${d.cislo} podcastu Mimo kontext vyjde ${sCasem}.`} noindex>
+  <section class="sekce">
+    <div class="wrap pripravujeme">
+      <span class="stitek"><Lomitka /> díl {d.cislo} · připravujeme</span>
+      <h1>Tenhle díl ještě nevyšel</h1>
+      <p>Celý díl s kapitolami a přepisem tu bude <strong>{sCasem}</strong>.</p>
+      <div class="platformy">
+        <a class="btn btn--cerna" href={u('/')}>Na úvodní stránku</a>
+        <a class="btn btn--yt" href={`${odkazy.youtube}?sub_confirmation=1`}>Odebírat na YouTube</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pripravujeme { min-height: 50vh; justify-content: center; display: flex; flex-direction: column; gap: 18px; padding-block: 40px; }
+  h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; }
+  p { margin: 0; font-size: 18px; color: var(--text-2); max-width: 34em; }
+  .platformy { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>
