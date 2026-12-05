@@ -1,10 +1,8 @@
 ---
 import Lomitka from './Lomitka.astro';
-import { u, odkazy, dily, aktivni } from '../data/podcast';
-
-// Spotify: celý podcast, dokud není (odkazy.spotify = '#'), tak nejnovější díl s odkazem
-const spotifyDil = dily.find((d) => aktivni(d.spotify));
-const spotify = aktivni(odkazy.spotify) ? odkazy.spotify : spotifyDil?.spotify;
+import Ikona from './Ikona.astro';
+import { u, odkazy, aktivni } from '../data/podcast';
+// Okno „Poslouchat“ vede na celý podcast (kanál, pořad) – na jednotlivé díly vedou ikonky u epizod
 ---
 <header class="hlavicka">
   <div class="wrap hlavicka__in">
@@ -24,8 +22,10 @@ const spotify = aktivni(odkazy.spotify) ? odkazy.spotify : spotifyDil?.spotify;
         <strong id="poslouchat-titulek">Kde poslouchat</strong>
         <button type="button" class="okno__zavrit" popovertarget="poslouchat-okno" popovertargetaction="hide" aria-label="Zavřít">×</button>
       </div>
-      <a class="btn btn--yt" href={odkazy.youtube} target="_blank" rel="noopener">YouTube</a>
-      {spotify && <a class="btn" href={spotify} target="_blank" rel="noopener">Spotify</a>}
+      <a class="btn btn--yt" href={odkazy.youtubeVidea} target="_blank" rel="noopener"><Ikona nazev="youtube" /> YouTube</a>
+      {aktivni(odkazy.spotify)
+        ? <a class="btn" href={odkazy.spotify} target="_blank" rel="noopener"><Ikona nazev="spotify" /> Spotify</a>
+        : <span class="btn btn--brzy" title="Odkaz doplníme"><Ikona nazev="spotify" /> Spotify</span>}
     </div>
   </div>
 </header>

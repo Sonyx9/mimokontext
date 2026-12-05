@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Lomitka from '../../components/Lomitka.astro';
 import YouTube from '../../components/YouTube.astro';
+import Ikona from '../../components/Ikona.astro';
 import DilPripravujeme from '../../components/DilPripravujeme.astro';
 import { dily, odkazy, datumCz, sekundy, urlDilu, ytVideo, u, aktivni, vydano, type Dil } from '../../data/podcast';
 
@@ -81,8 +82,8 @@ const jsonLd: object[] = [
           <h1>{d.nazev}</h1>
           <p class="perex">{d.shrnuti}</p>
           <div class="platformy">
-            <a class="btn btn--yt" href={ytVideo(d)}>Sledovat na YouTube</a>
-            {aktivni(d.spotify || odkazy.spotify) ? <a class="btn" href={d.spotify || odkazy.spotify}>Spotify</a> : <span class="btn btn--brzy" title="Odkaz doplníme">Spotify</span>}
+            <a class="btn btn--yt" href={ytVideo(d)}><Ikona nazev="youtube" /> Sledovat na YouTube</a>
+            {aktivni(d.spotify || odkazy.spotify) ? <a class="btn" href={d.spotify || odkazy.spotify}><Ikona nazev="spotify" /> Poslouchat na Spotify</a> : <span class="btn btn--brzy" title="Odkaz doplníme"><Ikona nazev="spotify" /> Spotify</span>}
           </div>
         </div>
       </div>

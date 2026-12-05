@@ -3,7 +3,8 @@
 
 export const odkazy = {
   youtube: 'https://www.youtube.com/@mimo-kontext',
-  spotify: '#', // ❓ URL podcastu na Spotify
+  youtubeVidea: 'https://www.youtube.com/@mimo-kontext/videos', // přehled všech dílů na kanálu
+  spotify: '#', // ❓ URL celého podcastu na Spotify (open.spotify.com/show/…) – dokud chybí, tlačítko je neaktivní
   email: 'lukas.koula@gmail.com', // kontakt (Navrhni téma → mailto)
 };
 
