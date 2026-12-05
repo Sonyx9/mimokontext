@@ -77,35 +77,19 @@ const jsonLd = [{
         </div>
 
         <div class="dily">
-          {dily.map((d, i) => (
-            <details id={`ep-${d.cislo}`} class="dil" data-temata={d.temata.join('|')} open={i === 0}>
-              <summary>
-                <span class="dil__cislo">{d.cislo}</span>
-                <span class="dil__hlavni">
-                  <span class="dil__nazev">{d.nazev}</span>
-                  <span class="dil__meta">{datumCz(d.datum)} · {d.delka}{d.useCase[0] && <> · Use case: {d.useCase[0].nazev}</>}</span>
-                </span>
-                <span class="dil__temata">{d.temata.join(' · ')}</span>
-                <span class="dil__detail" aria-hidden="true">Více</span>
-              </summary>
-              <div class="dil__telo">
-                <div class="dil__sloupec">
-                  <span class="lbl">O dílu</span>
-                  <p>{d.shrnuti}</p>
-                  {d.nastroje.length > 0 && <p class="dil__nastroje"><strong>Zmíněné nástroje:</strong> {d.nastroje.join(' · ')}</p>}
-                  <a class="btn btn--cerna" href={urlDilu(d)}>Detail dílu s přepisem</a>
-                </div>
-                <div class="dil__sloupec">
-                  <span class="lbl">Pustit díl</span>
-                  <YouTube id={d.youtubeId} nazev={d.nazev} male />
-                  <div class="platformy">
-                    <a class="btn btn--yt btn--male" href={ytVideo(d)}>YouTube</a>
-                    <a class="btn btn--male" href={d.spotify || odkazy.spotify}>Spotify</a>
-                    <a class="btn btn--male" href={d.apple || odkazy.apple}>Apple</a>
-                  </div>
-                </div>
+          {dily.map((d) => (
+            <article id={`ep-${d.cislo}`} class="dil" data-temata={d.temata.join('|')}>
+              <span class="dil__cislo">{d.cislo}</span>
+              <div class="dil__hlavni">
+                <h3 class="dil__nazev"><a href={urlDilu(d)}>{d.nazev}</a></h3>
+                <p class="dil__meta">{datumCz(d.datum)} · {d.delka} · {d.temata.join(' · ')}</p>
+                <p class="dil__popis">{d.shrnuti}</p>
               </div>
-            </details>
+              <div class="dil__akce">
+                <a class="btn btn--cerna btn--male" href={urlDilu(d)}>Detail dílu</a>
+                <a class="btn btn--yt btn--male" href={ytVideo(d)}>YouTube</a>
+              </div>
+            </article>
           ))}
           <p class="dily__prazdne" hidden>V tomhle tématu zatím žádný díl není.</p>
         </div>
@@ -196,12 +180,6 @@ const jsonLd = [{
     if (prazdne) prazdne.hidden = n > 0;
   }));
 
-  // Odkaz #ep-xx díl rozbalí
-  function otevritZHash() {
-    const el = location.hash && document.querySelector<HTMLDetailsElement>(`details${CSS.escape(location.hash)}`);
-    if (el) { el.hidden = false; el.open = true; }
-  }
-  addEventListener('hashchange', otevritZHash); otevritZHash();
 
 
 </script>
@@ -245,23 +223,19 @@ const jsonLd = [{
   @media (max-width: 700px) { .filtr { flex-wrap: nowrap; overflow-x: auto; gap: 0 20px; width: 100%; } .filtr button { white-space: nowrap; } }
 
   .dily { border-top: 1px solid #ccc; }
-  .dil { border-bottom: 1px solid #ccc; }
-  .dil summary { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 18px 0; cursor: pointer; }
-  .dil summary::-webkit-details-marker { display: none; }
-  .dil__cislo { font-family: var(--mono); font-weight: 700; font-size: 26px; color: var(--text-3); width: 52px; }
-  .dil__hlavni { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .dil__nazev { font-size: 19px; font-weight: 700; line-height: 1.3; }
-  .dil__meta, .dil__temata { font-size: 14px; color: var(--text-3); }
-  .dil__detail { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--cerna); border-radius: 8px; font-size: 14px; font-weight: 600; }
-  .dil[open] .dil__detail { background: var(--cerna); color: var(--bila); }
-  .dil__telo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; padding: 4px 0 28px 72px; }
-  .dil__sloupec { display: flex; flex-direction: column; gap: 10px; }
-  .dil__sloupec p { margin: 0; font-size: 15px; color: var(--text-2); }
-  @media (max-width: 700px) {
-    .dil__telo { padding-left: 0; }
-    .dil__cislo { width: auto; font-size: 20px; }
-    .dil__temata { display: none; }
-    .dil__detail { display: none; }
+  .dil { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px 20px; align-items: start; padding: 24px 0; border-bottom: 1px solid #ccc; }
+  .dil__cislo { font-family: var(--mono); font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--text-3); }
+  .dil__hlavni { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .dil__nazev { margin: 0; font-size: 20px; line-height: 1.3; }
+  .dil__nazev a { text-decoration: none; }
+  .dil__nazev a:hover { text-decoration: underline; }
+  .dil__meta { margin: 0; font-size: 14px; color: var(--text-3); }
+  .dil__popis { margin: 0; font-size: 15px; color: var(--text-2); max-width: 46em; }
+  .dil__akce { display: flex; gap: 10px; }
+  @media (max-width: 760px) {
+    .dil { grid-template-columns: auto 1fr; }
+    .dil__cislo { font-size: 20px; }
+    .dil__akce { grid-column: 2; }
   }
 
   /* use case */
