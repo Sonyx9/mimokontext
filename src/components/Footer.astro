@@ -9,7 +9,6 @@ const rok = new Date().getFullYear();
     <nav class="paticka__odkazy" aria-label="Kde poslouchat">
       <a href={odkazy.youtube}>YouTube</a>
       {aktivni(odkazy.spotify) ? <a href={odkazy.spotify}>Spotify</a> : <span class="odkaz-brzy" title="Odkaz doplníme">Spotify</span>}
-      {aktivni(odkazy.apple) ? <a href={odkazy.apple}>Apple Podcasts</a> : <span class="odkaz-brzy" title="Odkaz doplníme">Apple Podcasts</span>}
       {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
     </nav>
     <p class="paticka__copy">Provozovatel: Lukáš Koula, IČO 05433835 · Stránky vytvořil <a href="https://lukaskoula.com">Lukáš Koula</a> · © {rok} Všechna práva vyhrazena</p>

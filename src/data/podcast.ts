@@ -4,7 +4,6 @@
 export const odkazy = {
   youtube: 'https://www.youtube.com/@mimo-kontext',
   spotify: '#', // ❓ URL podcastu na Spotify
-  apple: '#', // ❓ URL podcastu na Apple Podcasts
   email: 'lukas.koula@gmail.com', // kontakt (Navrhni téma → mailto)
 };
 
@@ -21,7 +20,6 @@ export type Dil = {
   delka: string; // např. "25 min"
   youtubeId?: string; // ID videa, např. dQw4w9WgXcQ
   spotify?: string;
-  apple?: string;
   temata: string[];
   shrnuti: string; // krátký perex (seznam dílů, meta description)
   popis?: string[]; // delší popis dílu na podstránce – odstavce
