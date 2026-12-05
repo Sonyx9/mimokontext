@@ -1,6 +1,6 @@
 ---
 import Lomitka from './Lomitka.astro';
-import { odkazy, u } from '../data/podcast';
+import { odkazy, u, aktivni } from '../data/podcast';
 const rok = new Date().getFullYear();
 ---
 <footer class="paticka">
@@ -8,8 +8,8 @@ const rok = new Date().getFullYear();
     <a href={u('/')} class="logo"><Lomitka /> mimo kontext</a>
     <nav class="paticka__odkazy" aria-label="Kde poslouchat">
       <a href={odkazy.youtube}>YouTube</a>
-      <a href={odkazy.spotify}>Spotify</a>
-      <a href={odkazy.apple}>Apple Podcasts</a>
+      {aktivni(odkazy.spotify) ? <a href={odkazy.spotify}>Spotify</a> : <span class="odkaz-brzy" title="Odkaz doplníme">Spotify</span>}
+      {aktivni(odkazy.apple) ? <a href={odkazy.apple}>Apple Podcasts</a> : <span class="odkaz-brzy" title="Odkaz doplníme">Apple Podcasts</span>}
       {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
     </nav>
     <p class="paticka__copy">Provozovatel: Lukáš Koula, IČO 05433835 · Stránky vytvořil <a href="https://lukaskoula.com">Lukáš Koula</a> · © {rok} Všechna práva vyhrazena</p>
@@ -20,7 +20,9 @@ const rok = new Date().getFullYear();
   .paticka { background: var(--cerna); color: var(--bila); padding: 40px 0; }
   .paticka__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
   .logo { display: inline-flex; align-items: center; gap: .4em; font-family: var(--mono); font-weight: 700; font-size: 18px; color: var(--bila); text-decoration: none; }
-  .paticka__odkazy { display: flex; flex-wrap: wrap; gap: 20px; }
+  .paticka__odkazy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+  .paticka__odkazy > * { display: inline-flex; align-items: center; min-height: 44px; }
+  .paticka__copy a { display: inline-block; padding-block: 12px; }
   .paticka a:not(.logo) { color: #ddd; }
   .paticka a:hover { color: var(--bila); }
   .paticka__copy { color: #bbb; margin: 0; flex-basis: 100%; padding-top: 16px; border-top: 1px solid #333; }

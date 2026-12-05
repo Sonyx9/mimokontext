@@ -44,3 +44,11 @@ a:hover { color: var(--text-3); }
 textarea.vstup { resize: vertical; min-height: 96px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Neaktivní odkaz (adresu doplníme) */
+.btn--brzy, .btn--brzy:hover { opacity: .4; cursor: default; background: var(--bila); }
+.odkaz-brzy { opacity: .5; cursor: default; }
+
+/* Přeskočit na obsah */
+.skip { position: absolute; left: 16px; top: -100px; z-index: 50; padding: 10px 16px; background: var(--cerna); color: var(--bila); border-radius: 8px; }
+.skip:focus { top: 12px; }

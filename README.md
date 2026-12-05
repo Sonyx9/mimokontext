@@ -15,8 +15,8 @@ npm run build    # hotový web ve složce dist/ → nahrát na hosting
 - **Obsah (díly, kapitoly, use case, hosté, odkazy na platformy):** `src/data/podcast.ts`
   - nový díl = nová položka na začátek pole `dily`; `youtubeId` = ID videa z YouTube
   - položky s `ukazka: true` jsou jen vzor pro kontrolu vzhledu – před spuštěním smazat
-  - `slug` = adresa podstránky dílu, např. `01-nahradi-nas-ai` → `/dily/01-nahradi-nas-ai/`
-- **Přepis dílu:** `src/content/prepisy/{slug}.md` – vzor je v `01-nahradi-nas-ai.md`
+  - `slug` = adresa podstránky dílu, např. `01-kdo-ruci-za-chyby-ai` → `/dily/01-kdo-ruci-za-chyby-ai/`
+- **Přepis dílu:** `src/content/prepisy/{slug}.md` – vzor je v `01-kdo-ruci-za-chyby-ai.md`
   - každá replika = odstavec `**[12:30] Lukáš:** text`
   - mezinadpisy `## Název kapitoly` rozdělí přepis podle kapitol
   - když soubor chybí, na stránce je „Přepis doplníme po vydání dílu.“

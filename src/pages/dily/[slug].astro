@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Lomitka from '../../components/Lomitka.astro';
 import YouTube from '../../components/YouTube.astro';
-import { dily, odkazy, datumCz, sekundy, urlDilu, ytVideo, u, type Dil } from '../../data/podcast';
+import { dily, odkazy, datumCz, sekundy, urlDilu, ytVideo, u, aktivni, type Dil } from '../../data/podcast';
 
 // Přepisy: src/content/prepisy/{slug}.md
 const prepisy = import.meta.glob<{ Content: any; rawContent: () => string }>('../../content/prepisy/*.md', { eager: true });
@@ -17,7 +17,7 @@ const novejsi = dily[index - 1];
 const starsi = dily[index + 1];
 const prepis = prepisy[`../../content/prepisy/${d.slug}.md`];
 const Prepis = prepis?.Content;
-const textPrepisu = prepis ? prepis.rawContent().replace(/^---[\s\S]*?---/, '').replace(/[#*]/g, '').trim() : '';
+const textPrepisu = prepis ? prepis.rawContent().replace(/^---[\s\S]*?---/, '').replace(/<!---->/g, '').replace(/[#*]/g, '').trim() : '';
 const minuty = parseInt(d.delka) || 0;
 
 const title = `${d.nazev} | Mimo kontext ${d.cislo}`;
@@ -78,8 +78,8 @@ const jsonLd: object[] = [
           <p class="perex">{d.shrnuti}</p>
           <div class="platformy">
             <a class="btn btn--yt" href={ytVideo(d)}>Sledovat na YouTube</a>
-            <a class="btn" href={d.spotify || odkazy.spotify}>Spotify</a>
-            <a class="btn" href={d.apple || odkazy.apple}>Apple Podcasts</a>
+            {aktivni(d.spotify || odkazy.spotify) ? <a class="btn" href={d.spotify || odkazy.spotify}>Spotify</a> : <span class="btn btn--brzy" title="Odkaz doplníme">Spotify</span>}
+            {aktivni(d.apple || odkazy.apple) ? <a class="btn" href={d.apple || odkazy.apple}>Apple Podcasts</a> : <span class="btn btn--brzy" title="Odkaz doplníme">Apple Podcasts</span>}
           </div>
         </div>
       </div>
@@ -143,8 +143,8 @@ const jsonLd: object[] = [
   <section class="sekce sekce--seda">
     <div class="wrap">
       <nav class="dalsi-dily" aria-label="Další a předchozí díl">
-        {starsi ? <a href={urlDilu(starsi)} class="dd"><span class="lbl">Předchozí díl</span><strong>Ep. {starsi.cislo} · {starsi.nazev}</strong></a> : <span></span>}
-        {novejsi ? <a href={urlDilu(novejsi)} class="dd dd--vpravo"><span class="lbl">Další díl</span><strong>Ep. {novejsi.cislo} · {novejsi.nazev}</strong></a> : <a href={u('/#dily')} class="dd dd--vpravo"><span class="lbl">Všechny díly</span><strong>Zpět na seznam dílů</strong></a>}
+        {starsi && <a href={urlDilu(starsi)} class="dd"><span class="lbl">Předchozí díl</span><strong>Ep. {starsi.cislo} · {starsi.nazev}</strong></a> }
+        {novejsi ? <a href={urlDilu(novejsi)} class="dd dd--vpravo"><span class="lbl">Další díl</span><strong>Ep. {novejsi.cislo} · {novejsi.nazev}</strong></a> : <a href={u('/#dily')} class:list={['dd', { 'dd--vpravo': starsi }]}><span class="lbl">Všechny díly</span><strong>Zpět na seznam dílů</strong></a>}
       </nav>
     </div>
   </section>

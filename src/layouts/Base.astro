@@ -32,8 +32,9 @@ const { title, description, ogType = 'website', jsonLd = [] } = Astro.props;
   {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
   <Header />
-  <main>
+  <main id="obsah" tabindex="-1">
     <slot />
   </main>
   <Footer />
@@ -51,6 +52,7 @@ const { title, description, ogType = 'website', jsonLd = [] } = Astro.props;
     menu?.classList.toggle('menu--otevrene', !open);
   });
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', zavrit));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { zavrit(); btn.focus(); } });
 
   // YouTube: náhled → přehrávač
   function spustit(box: HTMLElement, start = 0) {

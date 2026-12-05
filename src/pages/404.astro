@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Lomitka from '../components/Lomitka.astro';
+import { odkazy, u } from '../data/podcast';
+---
+<Base title="Stránka nenalezena | Mimo kontext" description="Tahle stránka je mimo kontext – a mimo web.">
+  <section class="sekce">
+    <div class="wrap nenalezeno">
+      <span class="stitek"><Lomitka /> 404</span>
+      <h1>Tohle je fakt mimo kontext</h1>
+      <p>Stránka, kterou hledáte, tu není. Možná se přesunula, nebo jsme ji ještě nenatočili.</p>
+      <div class="platformy">
+        <a class="btn btn--cerna" href={u('/#dily')}>Na seznam dílů</a>
+        <a class="btn btn--yt" href={odkazy.youtube}>Kanál na YouTube</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nenalezeno { min-height: 50vh; justify-content: center; display: flex; flex-direction: column; gap: 18px; padding-block: 40px; }
+  h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; }
+  p { margin: 0; font-size: 18px; color: var(--text-2); max-width: 34em; }
+  .platformy { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

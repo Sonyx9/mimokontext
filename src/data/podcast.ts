@@ -35,7 +35,8 @@ export const temata = ['AI & agenti', 'Vibe coding', 'Automatizace', 'Marketing'
 export const dily: Dil[] = [
   {
     cislo: '01',
-    slug: '01-nahradi-nas-ai',
+    slug: '01-kdo-ruci-za-chyby-ai',
+    youtubeId: 'YRVvaLZGeJM',
     nazev: 'Kdo ručí za chyby AI? A kdy se vyplatí si appku postavit',
     datum: '2026-12-18', // ❓ datum vydání zatím odhad
     delka: '43 min',
@@ -46,7 +47,7 @@ export const dily: Dil[] = [
       'V druhé půlce otevíráme hřbitov našich AI projektů: AI nákupní košík, který napoprvé objednal 14 kg brambor, vlastní aplikace, které nakonec udělá líp Claude, a hlavně otázka, kdy se vyplatí aplikaci si postavit a kdy prostě zaplatit předplatné.',
     ],
     kapitoly: [
-      { cas: '00:00', nazev: 'Úvod: nahradí tě AI?' },
+      { cas: '00:00', nazev: 'Úvod: Nahradí Tě AI?' },
       { cas: '01:16', nazev: 'Co už AI nahrazuje a proč musí zůstat člověk v loopu' },
       { cas: '04:26', nazev: 'Odklikávání agentů a e-mail, který odešel manželce' },
       { cas: '07:15', nazev: 'Je e-mail korporátní přežitek?' },
@@ -77,13 +78,18 @@ export const dily: Dil[] = [
 ];
 
 export const hoste = [
-  { jmeno: 'Lukáš Koula', popis: 'PPC, SEO, měření, weby a Shoptet – AI v praxi marketéra.', web: 'https://lukaskoula.com', webLabel: 'lukaskoula.com', linkedin: '#', foto: 'img/lukas-koula.webp' },
-  { jmeno: 'Radek Moťka', popis: 'AI trenér a lektor – „Učím firmy a lidi myslet s AI, ne jak promptovat.“', web: 'https://radekmotka.cz', webLabel: 'radekmotka.cz', linkedin: '#', foto: 'img/radek-motka.webp' },
+  { jmeno: 'Lukáš Koula', popis: 'PPC, SEO, měření, weby a Shoptet – AI v praxi marketéra.', web: 'https://lukaskoula.com', webLabel: 'lukaskoula.com', linkedin: 'https://www.linkedin.com/in/lukaskoula/', foto: 'img/lukas-koula.webp' },
+  { jmeno: 'Radek Moťka', popis: 'AI trenér a lektor – „Učím firmy a lidi myslet s AI, ne jak promptovat.“', web: 'https://radekmotka.cz', webLabel: 'radekmotka.cz', linkedin: 'https://www.linkedin.com/in/radekmotka/', foto: 'img/radek-motka.webp' },
 ];
 
 // pomocné funkce
 export const vsechnyUseCase = dily.flatMap((d) => d.useCase.map((u) => ({ ...u, dil: d.cislo, slug: d.slug })));
 // Odkaz v rámci webu – počítá s podsložkou na GitHub Pages (base v astro.config.mjs)
+// Odkaz je vyplněný (ne „#“ ani prázdný) – jinak se zobrazí jako neaktivní
+export const aktivni = (href?: string) => !!href && href !== '#';
+// Díl už vyšel (datum <= den buildu)
+export const vydano = (d: Dil) => new Date(d.datum) <= new Date();
+
 export const u = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;
 export const urlDilu = (d: Dil) => u(`/dily/${d.slug}/`);
 export const ytVideo = (d: Dil, cas?: string) =>
