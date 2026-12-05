@@ -93,7 +93,9 @@ const jsonLd = [{
                 <div class="dil__ikony">
                 <a class="btn btn--yt btn--male btn--ikona" href={ytVideo(d)} aria-label={`Díl ${d.cislo} na YouTube`} title="Pustit díl na YouTube"><Ikona nazev="youtube" /></a>
                 {aktivni(d.spotify) && <a class="btn btn--male btn--ikona" href={d.spotify} aria-label={`Díl ${d.cislo} na Spotify`} title="Pustit díl na Spotify"><Ikona nazev="spotify" /></a>}
-                {aktivni(d.apple) && <a class="btn btn--male btn--ikona" href={d.apple} aria-label={`Díl ${d.cislo} v Apple Podcasts`} title="Pustit díl v Apple Podcasts"><Ikona nazev="apple" /></a>}
+                {aktivni(d.apple)
+                  ? <a class="btn btn--male btn--ikona" href={d.apple} aria-label={`Díl ${d.cislo} v AppleCast`} title="Pustit díl v AppleCast"><Ikona nazev="apple" /></a>
+                  : <span class="btn btn--male btn--ikona btn--brzy" title="AppleCast – odkaz doplníme" aria-label="AppleCast – odkaz doplníme"><Ikona nazev="apple" /></span>}
                 </div>
               </div>
             </article>
@@ -241,12 +243,11 @@ const jsonLd = [{
   .dil__meta { margin: 0; font-size: 14px; color: var(--text-3); }
   .dil__popis { margin: 0; font-size: 15px; color: var(--text-2); max-width: 46em; }
   .dil__akce { display: flex; gap: 10px; align-items: flex-start; }
-  .dil__ikony { display: flex; flex-direction: column; gap: 8px; } /* ikonky platforem pod sebou */
+  .dil__ikony { display: flex; gap: 8px; } /* ikonky platforem vedle sebe */
   @media (max-width: 760px) {
     .dil { grid-template-columns: auto 1fr; }
     .dil__cislo { font-size: 20px; }
     .dil__akce { grid-column: 2; }
-    .dil__ikony { flex-direction: row; }
   }
 
   /* use case */
