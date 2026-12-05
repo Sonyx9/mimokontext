@@ -84,6 +84,7 @@ const jsonLd: object[] = [
           <div class="platformy">
             <a class="btn btn--yt" href={ytVideo(d)}><Ikona nazev="youtube" /> Sledovat na YouTube</a>
             {aktivni(d.spotify || odkazy.spotify) ? <a class="btn" href={d.spotify || odkazy.spotify}><Ikona nazev="spotify" /> Poslouchat na Spotify</a> : <span class="btn btn--brzy" title="Odkaz doplníme"><Ikona nazev="spotify" /> Spotify</span>}
+            {aktivni(d.apple || odkazy.apple) ? <a class="btn" href={d.apple || odkazy.apple}><Ikona nazev="apple" /> Poslouchat v Apple Podcasts</a> : <span class="btn btn--brzy" title="Odkaz doplníme"><Ikona nazev="apple" /> Apple Podcasts</span>}
           </div>
         </div>
       </div>

@@ -26,6 +26,9 @@ import { u, odkazy, aktivni } from '../data/podcast';
       {aktivni(odkazy.spotify)
         ? <a class="btn" href={odkazy.spotify} target="_blank" rel="noopener"><Ikona nazev="spotify" /> Spotify</a>
         : <span class="btn btn--brzy" title="Odkaz doplníme"><Ikona nazev="spotify" /> Spotify</span>}
+      {aktivni(odkazy.apple)
+        ? <a class="btn" href={odkazy.apple} target="_blank" rel="noopener"><Ikona nazev="apple" /> Apple Podcasts</a>
+        : <span class="btn btn--brzy" title="Odkaz doplníme"><Ikona nazev="apple" /> Apple Podcasts</span>}
     </div>
   </div>
 </header>

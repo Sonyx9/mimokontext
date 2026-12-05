@@ -1,6 +1,6 @@
 ---
 // Ikony platforem (barva = currentColor). Použití: <Ikona nazev="youtube" />
-interface Props { nazev: 'youtube' | 'spotify' }
+interface Props { nazev: 'youtube' | 'spotify' | 'apple' }
 const { nazev } = Astro.props;
 ---
 {nazev === 'youtube' && (
@@ -8,6 +8,9 @@ const { nazev } = Astro.props;
 )}
 {nazev === 'spotify' && (
   <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor" /><path d="M6 9.2c4-1.2 8.6-.8 12 1.2M6.7 12.7c3.3-1 6.9-.6 9.8 1M7.3 15.9c2.6-.7 5.3-.4 7.5.9" stroke="var(--bila, #fff)" stroke-width="1.8" stroke-linecap="round" fill="none" /></svg>
+)}
+{nazev === 'apple' && (
+  <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor" /><g fill="none" stroke="var(--bila, #fff)" stroke-width="1.6" stroke-linecap="round"><path d="M7.6 15.6a6 6 0 1 1 8.8 0" /><path d="M9.6 13.4a3 3 0 1 1 4.8 0" /></g><circle cx="12" cy="11.2" r="1.4" fill="var(--bila, #fff)" /><path d="M11.2 14h1.6l-.3 5h-1z" fill="var(--bila, #fff)" /></svg>
 )}
 
 <style>

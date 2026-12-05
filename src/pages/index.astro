@@ -33,6 +33,7 @@ const jsonLd = [{
           <div class="platformy">
             <a class="btn btn--yt" href={odkazy.youtubeVidea}><Ikona nazev="youtube" /> Sledovat na YouTube</a>
             {aktivni(odkazy.spotify) ? <a class="btn" href={odkazy.spotify}><Ikona nazev="spotify" /> Spotify</a> : <span class="btn btn--brzy" title="Odkaz doplníme"><Ikona nazev="spotify" /> Spotify</span>}
+            {aktivni(odkazy.apple) ? <a class="btn" href={odkazy.apple}><Ikona nazev="apple" /> Apple Podcasts</a> : <span class="btn btn--brzy" title="Odkaz doplníme"><Ikona nazev="apple" /> Apple Podcasts</span>}
           </div>
         </div>
 
@@ -91,6 +92,7 @@ const jsonLd = [{
                 {vydano(d) && <a class="btn btn--cerna btn--male" href={urlDilu(d)}>Detail dílu</a>}
                 <a class="btn btn--yt btn--male btn--ikona" href={ytVideo(d)} aria-label={`Díl ${d.cislo} na YouTube`} title="Pustit díl na YouTube"><Ikona nazev="youtube" /></a>
                 {aktivni(d.spotify) && <a class="btn btn--male btn--ikona" href={d.spotify} aria-label={`Díl ${d.cislo} na Spotify`} title="Pustit díl na Spotify"><Ikona nazev="spotify" /></a>}
+                {aktivni(d.apple) && <a class="btn btn--male btn--ikona" href={d.apple} aria-label={`Díl ${d.cislo} v Apple Podcasts`} title="Pustit díl v Apple Podcasts"><Ikona nazev="apple" /></a>}
               </div>
             </article>
           ))}
