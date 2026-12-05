@@ -40,6 +40,7 @@ a:hover { color: var(--text-3); }
 .btn--cerna:hover { background: #333; color: var(--bila); }
 .btn--male { min-height: 40px; font-size: 14px; padding: 0 14px; }
 .btn--ikona { width: 44px; padding: 0; }
+.btn--platforma { min-width: 136px; } /* Spotify a Apple stejně široké */
 .btn--male.btn--ikona { width: 40px; }
 
 .vstup { width: 100%; min-height: 44px; padding: 10px 14px; border: 1.5px solid #888; border-radius: 8px; font: 400 15px var(--font); background: var(--bila); }
