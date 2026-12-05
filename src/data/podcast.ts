@@ -17,6 +17,7 @@ export type Dil = {
   slug: string; // adresa podstránky /dily/{slug}/ – přepis leží v src/content/prepisy/{slug}.md
   nazev: string;
   datum: string; // ISO, např. 2026-12-18
+  zverejneni?: string; // kdy se objeví podstránka dílu, např. '2026-12-08T10:00:00+01:00' (bez toho datum v 00:00 českého času)
   delka: string; // např. "25 min"
   youtubeId?: string; // ID videa, např. dQw4w9WgXcQ
   spotify?: string;
@@ -38,7 +39,8 @@ export const dily: Dil[] = [
     slug: '01-vibe-coding-hrbitov',
     youtubeId: 'YRVvaLZGeJM',
     nazev: 'Vibe coding hřbitov: AI appky, které nakonec udělal líp Claude',
-    datum: '2026-12-18', // ❓ datum vydání zatím odhad
+    datum: '2026-12-08',
+    zverejneni: '2026-12-08T10:00:00+01:00', // podstránka dílu až od 8. 12. 10:00 – web se v tu dobu sám přestaví (.github/workflows/deploy.yml, cron)
     delka: '43 min',
     temata: ['AI & agenti', 'Vibe coding', 'Slepé uličky'],
     shrnuti: 'Nahradí Tě AI? Co už dnes umělá inteligence dělá za nás, proč na konci musí zůstat člověk a jestli je e-mail v době AI agentů korporátní přežitek.',
@@ -87,8 +89,8 @@ export const vsechnyUseCase = dily.flatMap((d) => d.useCase.map((u) => ({ ...u, 
 // Odkaz v rámci webu – počítá s případným `base` v astro.config.mjs
 // Odkaz je vyplněný (ne „#“ ani prázdný) – jinak se zobrazí jako neaktivní
 export const aktivni = (href?: string) => !!href && href !== '#';
-// Díl už vyšel (datum <= den buildu)
-export const vydano = (d: Dil) => new Date(d.datum) <= new Date();
+// Díl už vyšel (čas zveřejnění <= čas buildu) – jen vydané díly mají podstránku
+export const vydano = (d: Dil) => new Date(d.zverejneni ?? `${d.datum}T00:00:00+01:00`) <= new Date();
 
 export const u = (p: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + p;
 export const urlDilu = (d: Dil) => u(`/dily/${d.slug}/`);

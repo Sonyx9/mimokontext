@@ -12,6 +12,7 @@ npm run build    # hotový web ve složce dist/ → nahrát na hosting
 
 ## Kde co upravit
 
+- **Zveřejnění dílu:** pole `zverejneni` – do té doby díl nemá podstránku ani odkazy na ni. Web se musí po tom čase přestavět: přidat `cron` do `.github/workflows/deploy.yml` (nebo ručně Actions → Run workflow).
 - **Obsah (díly, kapitoly, use case, hosté, odkazy na platformy):** `src/data/podcast.ts`
   - nový díl = nová položka na začátek pole `dily`; `youtubeId` = ID videa z YouTube
   - položky s `ukazka: true` jsou jen vzor pro kontrolu vzhledu – před spuštěním smazat
@@ -26,7 +27,7 @@ npm run build    # hotový web ve složce dist/ → nahrát na hosting
 
 ## Před spuštěním (❓ otevřené)
 
-- [ ] Smazat `<meta name="robots" content="noindex, nofollow">` v `src/layouts/Base.astro` – teď je web schválně neindexovaný
+- [x] noindex vypnutý (5. 12. 2026)
 - [x] Doména mimokontext.cz → `site` v `astro.config.mjs` + `public/CNAME`
 - [ ] Odkazy na Spotify, Apple Podcasts a kontaktní e-mail (`odkazy` v `src/data/podcast.ts`)
 - [ ] Fotky hostitelů (pole `foto`, WebP, stejné pozadí a světlo) a odkazy na LinkedIn

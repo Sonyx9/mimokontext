@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Přestavění webu kvůli zveřejnění dílu (zverejneni v src/data/podcast.ts).
+  # Cron je v UTC: 9:02 UTC = 10:02 SEČ. Druhý běh je pojistka, kdyby GitHub první zpozdil.
+  schedule:
+    - cron: '2 9 8 12 *'
+    - cron: '30 9 8 12 *'
 
 permissions:
   contents: read

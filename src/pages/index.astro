@@ -38,9 +38,9 @@ const jsonLd = [{
         <article class="nejnovejsi">
           <YouTube id={posledni.youtubeId} nazev={posledni.nazev} />
           <span class="lbl">{vydano(posledni) ? 'Nejnovější díl' : 'Připravujeme'} · Ep. {posledni.cislo} · {datumCz(posledni.datum)} · {posledni.delka}</span>
-          <h2><a href={urlDilu(posledni)}>{posledni.nazev}</a></h2>
+          <h2>{vydano(posledni) ? <a href={urlDilu(posledni)}>{posledni.nazev}</a> : posledni.nazev}</h2>
           <p class="nejnovejsi__popis">{posledni.shrnuti}</p>
-          <a class="btn btn--cerna" href={urlDilu(posledni)}>Celý díl s přepisem</a>
+          {vydano(posledni) && <a class="btn btn--cerna" href={urlDilu(posledni)}>Celý díl s přepisem</a>}
         </article>
       </div>
     </section>
@@ -82,12 +82,12 @@ const jsonLd = [{
             <article id={`ep-${d.cislo}`} class="dil" data-temata={d.temata.join('|')}>
               <span class="dil__cislo">{d.cislo}</span>
               <div class="dil__hlavni">
-                <h3 class="dil__nazev"><a href={urlDilu(d)}>{d.nazev}</a></h3>
+                <h3 class="dil__nazev">{vydano(d) ? <a href={urlDilu(d)}>{d.nazev}</a> : d.nazev}</h3>
                 <p class="dil__meta">{datumCz(d.datum)} · {d.delka} · {d.temata.join(' · ')}</p>
                 <p class="dil__popis">{d.shrnuti}</p>
               </div>
               <div class="dil__akce">
-                <a class="btn btn--cerna btn--male" href={urlDilu(d)}>Detail dílu</a>
+                {vydano(d) && <a class="btn btn--cerna btn--male" href={urlDilu(d)}>Detail dílu</a>}
                 <a class="btn btn--yt btn--male" href={ytVideo(d)}>YouTube</a>
               </div>
             </article>
@@ -117,7 +117,7 @@ const jsonLd = [{
                     <td data-lbl="Kdo">{uc.kdo}</td>
                     <td data-lbl="Nástroje">{uc.nastroje}</td>
                     <td data-lbl="Výsledek">{uc.vysledek === 'povedlo' ? <strong>Povedlo se</strong> : <s class="slepa">Slepá cesta</s>}</td>
-                    <td data-lbl="V dílu">{uc.cas && posledni.youtubeId ? <a href={ytVideo(posledni, uc.cas)}>pustit od {uc.cas}</a> : <a href={`${urlDilu(posledni)}#use-case`}>detail</a>}</td>
+                    <td data-lbl="V dílu">{uc.cas && posledni.youtubeId ? <a href={ytVideo(posledni, uc.cas)}>pustit od {uc.cas}</a> : vydano(posledni) ? <a href={`${urlDilu(posledni)}#use-case`}>detail</a> : '–'}</td>
                   </tr>
                 ))}
               </tbody>

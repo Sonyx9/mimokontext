@@ -19,8 +19,6 @@ const { title, description, ogType = 'website', jsonLd = [] } = Astro.props;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <!-- Zatím neindexovat. Před spuštěním smazat. -->
-  <meta name="robots" content="noindex, nofollow" />
   {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={title} />

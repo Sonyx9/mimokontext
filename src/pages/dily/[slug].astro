@@ -2,18 +2,19 @@
 import Base from '../../layouts/Base.astro';
 import Lomitka from '../../components/Lomitka.astro';
 import YouTube from '../../components/YouTube.astro';
-import { dily, odkazy, datumCz, sekundy, urlDilu, ytVideo, u, aktivni, type Dil } from '../../data/podcast';
+import { dily, odkazy, datumCz, sekundy, urlDilu, ytVideo, u, aktivni, vydano, type Dil } from '../../data/podcast';
 
 // Přepisy: src/content/prepisy/{slug}.md
 const prepisy = import.meta.glob<{ Content: any; rawContent: () => string }>('../../content/prepisy/*.md', { eager: true });
 
 export function getStaticPaths() {
-  return dily.map((d, i) => ({ params: { slug: d.slug }, props: { index: i } }));
+  // Podstránka vzniká až po zveřejnění dílu (vydano)
+  return dily.flatMap((d, i) => (vydano(d) ? [{ params: { slug: d.slug }, props: { index: i } }] : []));
 }
 
 const { index } = Astro.props as { index: number };
 const d: Dil = dily[index];
-const novejsi = dily[index - 1];
+const novejsi = dily.slice(0, index).reverse().find(vydano);
 const starsi = dily[index + 1];
 const prepis = prepisy[`../../content/prepisy/${d.slug}.md`];
 const Prepis = prepis?.Content;
