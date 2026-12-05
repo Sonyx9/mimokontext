@@ -35,9 +35,9 @@ export const temata = ['AI & agenti', 'Vibe coding', 'Automatizace', 'Marketing'
 export const dily: Dil[] = [
   {
     cislo: '01',
-    slug: '01-kdo-ruci-za-chyby-ai',
+    slug: '01-vibe-coding-hrbitov',
     youtubeId: 'YRVvaLZGeJM',
-    nazev: 'Kdo ručí za chyby AI? A kdy se vyplatí si appku postavit',
+    nazev: 'Vibe coding hřbitov: AI appky, které nakonec udělal líp Claude',
     datum: '2026-12-18', // ❓ datum vydání zatím odhad
     delka: '43 min',
     temata: ['AI & agenti', 'Vibe coding', 'Slepé uličky'],
