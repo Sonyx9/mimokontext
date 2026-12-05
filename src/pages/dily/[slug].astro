@@ -130,10 +130,10 @@ const jsonLd: object[] = [
     <div class="wrap prepis-wrap">
       <h2 class="h2c"><Lomitka /> přepis dílu</h2>
       {Prepis ? (
-        <details class="prepis-box" id="prepis-text">
-          <summary><span class="prepis-box__zavreno">Zobrazit celý přepis</span><span class="prepis-box__otevreno">Skrýt přepis</span></summary>
+        <div class="prepis-box" id="prepis-text">
           <div class="prepis"><Prepis /></div>
-        </details>
+          <button type="button" class="btn prepis-box__btn" hidden aria-controls="prepis-text" aria-expanded="false">Číst celý přepis</button>
+        </div>
       ) : (
         <p class="prazdne">Přepis doplníme po vydání dílu.</p>
       )}
@@ -151,9 +151,23 @@ const jsonLd: object[] = [
 </Base>
 
 <script>
-  // Odkaz #prepis nebo #prepis-text přepis rovnou rozbalí
-  const otevrit = () => { if (/^#prepis/.test(location.hash)) document.querySelector<HTMLDetailsElement>('#prepis-text')?.setAttribute('open', ''); };
-  addEventListener('hashchange', otevrit); otevrit();
+  // Přepis: ukázka + „Číst celý přepis“ (celý text je v HTML, jen vizuálně zkrácený)
+  const box = document.querySelector<HTMLElement>('#prepis-text');
+  const tlac = box?.querySelector<HTMLButtonElement>('.prepis-box__btn');
+  const nastav = (otevreno: boolean) => {
+    box?.classList.toggle('prepis-box--zkracene', !otevreno);
+    if (tlac) { tlac.setAttribute('aria-expanded', String(otevreno)); tlac.textContent = otevreno ? 'Skrýt přepis' : 'Číst celý přepis'; }
+  };
+  if (box && tlac) {
+    tlac.hidden = false;
+    nastav(/^#prepis/.test(location.hash));
+    tlac.addEventListener('click', () => {
+      const otevreno = tlac.getAttribute('aria-expanded') !== 'true';
+      nastav(otevreno);
+      if (!otevreno) box.scrollIntoView({ block: 'start' });
+    });
+    addEventListener('hashchange', () => { if (/^#prepis/.test(location.hash)) nastav(true); });
+  }
 </script>
 
 <style>
@@ -190,12 +204,10 @@ const jsonLd: object[] = [
   .prepis :global(h2:first-child) { margin-top: 0; }
   .prepis :global(p) { margin: 0 0 14px; }
   .prepis :global(strong) { font-weight: 700; }
-  .prepis-box summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--cerna); border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; }
-  .prepis-box summary::-webkit-details-marker { display: none; }
-  .prepis-box summary:hover { background: var(--pozadi-2); }
-  .prepis-box[open] summary { margin-bottom: 28px; }
-  .prepis-box__otevreno, .prepis-box[open] .prepis-box__zavreno { display: none; }
-  .prepis-box[open] .prepis-box__otevreno { display: inline; }
+  .prepis-box { display: flex; flex-direction: column; gap: 20px; }
+  .prepis-box--zkracene .prepis { max-height: 560px; overflow: hidden; position: relative; }
+  .prepis-box--zkracene .prepis::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(transparent, var(--pozadi-2)); }
+  .prepis-box__btn { align-self: flex-start; }
   .prazdne { color: var(--text-3); margin: 0; }
 
   .dalsi-dily { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
