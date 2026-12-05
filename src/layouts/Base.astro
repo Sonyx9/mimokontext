@@ -50,7 +50,7 @@ const { title, description, ogType = 'website', jsonLd = [], noindex = false } =
     btn.setAttribute('aria-expanded', String(!open));
     menu?.classList.toggle('menu--otevrene', !open);
   });
-  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', zavrit));
+  menu?.querySelectorAll('a, button').forEach((a) => a.addEventListener('click', zavrit));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { zavrit(); btn.focus(); } });
 
   // YouTube: náhled → přehrávač
