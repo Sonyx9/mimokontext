@@ -4,7 +4,7 @@
 # Jména mluvčích určená automaticky podle hlasu (může se splést u krátkých replik). Mezinadpisy = kapitoly dílu.
 ---
 
-## Úvod: Nahradí Tě AI?
+### Úvod: Nahradí Tě AI?
 
 **[00:00]** Dámy a pánové, vítejte u podcastu… Počkat, o čem to vlastně je? Tady píšou A1. Podcast o řidičáku na motorky? Super! To je I, ne jednička. Umělá inteligence. Aha, tak to mě asi brzo nahradíte. Mimo kontext.
 
@@ -14,7 +14,7 @@
 
 **[00:49] Lukáš:** Jo, já vás tady vítám. Tohle je Radek, můj kolega, je to AI lektor. Já jsem Lukáš a věnuju se marketingu, e-shopům, webům. Takže jak používáte AI v praxi. A dneska se budeme bavit, jak už jsme naznačili v úvodu, jestli nás AI nahradí a v případě, v čem nás AI nahrazuje. Jak Radek zmínil, tak jeho už nahrazuje. Mě už začíná taky, ale spíš já ji využívám pro to, abych mohl být nahrazený. Jak to máš ty?
 
-## Co už AI nahrazuje a proč musí zůstat člověk v loopu
+### Co už AI nahrazuje a proč musí zůstat člověk v loopu
 
 **[01:15] Radek:** To je dobrý, já ji využívám k tomu, abych mohl být nahrazený. Hele, já to vnímám úplně podobně. Samozřejmě věci, které jdou nahradit jednoduše, tak už se dneska dějou. Ať už jsou to nějaké operativy, nějaké asistenty. Dneska vlastně, je to dva dny zpátky, jestli se nemýlím, a ChatGPT přišel s nějakým chytrým asistentem, který ti pomáhá. A to, co my jsme si dělali ještě před pár týdny pomocí nějakých automatizací, nebo jsme hledali někde nějaké řešení třeba přes Clawdbota nebo přes něco podobného, dneska už to máš v ChatGPT a dneska taková ta operativa si myslím, že už je do velké míry nahrazena. Kde to podle mě nahrazené nebude a kde je obrovská příležitost a kde to já vnímám teď aktuálně, tak je podle mě jako u dětí. Vychovávat děti, jak je vzdělávat, jak jim může pomoct i s tou rodinnou agendou
 
@@ -26,7 +26,7 @@
 
 **[03:54] Radek:** Ale tak jako říct to můžeš asi, otázka samozřejmě, jak se na to bude tvářit ten klient. Za mě jedna z věcí, o kterých mluvím v rámci mýho školení, o tom mluvím jako na každém tom školení, vždycky tam je nějaký lidský dozor. Musí tam být, i zákon o AI, tam by na konci toho řetězce měl být člověk, který to zkontroluje, zvaliduje to, dá ten palec nahoru. No, vzhledem k tomu, že agenty používáme, ok, dejme tomu, v nějaké lepší, dejme tomu míře nebo vyšší míře,
 
-## Odklikávání agentů a e-mail, který odešel manželce
+### Odklikávání agentů a e-mail, který odešel manželce
 
 **[04:26] Radek:** nevím, jak to vnímáš ty, ale pro mě je vlastně to nejhorší a ta největší ztráta času to, že mu tam vždycky odklikávám, co má, co nemá dělat, povoluji mu to, povoluji mu to, povoluji mu to, povoluji mu to, s další novou session vlastně mu to znova zadávám a znova mu to povoluji, znova mu to povoluji, znova mu to povoluji. A je to vlastně ta největší ztráta času. Já mu zadám úkol, vyřešíme si to, on to dělá, ale já pak všechny tyhle zápisy mu povoluji ručně, což mě vlastně začíná čím dál tím víc štvát. Je to vlastně ztráta času a mě to extrémně jako štve. Že tam furt něco musím dávat. Nicméně, jenom pro vysvětlenou. Samozřejmě, že jsem si udělal jednu session, kdy jsem řekl, tak tady máš automaticky, rovnou vyšli e-mail a tak dále. Tak, hele, deset e-mailů předtím prošlo naprosto v pohodě. Zkontroloval jsem je, jenom jsem se kouknul a odeslal. Ten jeden jedinej z těch deseti, respektive ten jedenáctej, který jsem mu nezkontroloval,
 
@@ -38,7 +38,7 @@
 
 **[07:03] Radek:** Hele, na jednu stranu, když už jsme u těch e-mailů, a jedna z věcí, kterou já poslední dobou řeším velmi často, tak je, jestli vůbec e-mail je za mě dobrý komunikační kanál.
 
-## Je e-mail korporátní přežitek?
+### Je e-mail korporátní přežitek?
 
 **[07:15] Radek:** Já to vnímám, e-mail osobně, jako nějaký, nechci říct korporátní přežitek, ježišmarja, ale spíš jako nějaký doopravdy korporátní nástroj, kdy si jako vyměňujeme e-maily, děláme nějakou v uvozovkách práci, kdo jste byli zaměstnaní v nějakém korporátu, ať už středním nebo větším, tak samozřejmě víte, že čím nacpanější kalendář, čím víc e-mailů odeslaných, tím větší manažer. Já jsem byl úplně stejnej. A schůzky pro schůzky, abychom to měli hezky vyplněný. Za mě moc dobře znám to, že teď jsem na jednom kurzu, asi 14 dní zpátky, jsem přesně dostal jednu hezkou větičku. Hele, já napíšu ten e-mail s tím Copilotem, že jo, Microsoft v tom prostředí, a on mi to odpoví, a teď on mi odepíše taky tím jako Copilotem. Tak já si nechám to shrnutí a pak se jako o tom bavíme, a jako vlastně má cenu psát ty e-maily, když mi je píše Copilot? Odpovídá mi Copilot, nebo respektive tu odpověď zase taky píše Copilot.
 
@@ -46,7 +46,7 @@
 
 **[08:58] Lukáš:** Jo, já jsem dělal taky v korporátu, vím to, v jednom nadnárodním. Samozřejmě mi chodily e-maily a nejlepší byl vždycky nadpis ASAP, tak to, pokud to bylo ASAP, tak to znamenalo
 
-## Chaos v oknech a schvalování agentů
+### Chaos v oknech a schvalování agentů
 
 **[09:08] Lukáš:** otevřít to nejdřív za tři dny, protože když mi někdo píše něco ASAP, že chce ze dne na den, tak to samozřejmě nikdy nešlo. Protože jsem měl plný kalendář, tak říkáš, to, že jsem seděl v autě a koukal na filmy nebo na něco takového, je druhá, ale prostě v tu chvíli jsem měl lepší zábavu než ty ASAP. Myslím si, já bych se vrátil k tomu tvýmu odklikávání, odschvalování všech těch položek. Ano, taky mě to začíná štvát. A vlastně jsem ještě nenašel řešení. Já, jak říkám, pracuju v chaosu trošku, co si budem, tak já mám otevřených pět projektů, každýmu zadám nějaký prompty, a pak si vzpomenu, že jsem tam zadal prompt, že bych se na to mohl podívat třeba po hodině, a zjistím, že se mi to zaseklo po třiceti vteřinách na nějakém schválení. Takže ještě jsem nenašel ten správný mindset a není to úplně u mě, že bych si tam otevřel 6 oken, takhle měl vyplněných 6 oken a jenom v tom klikal, a samozřejmě to okno chci jako velký, nebo maximálně dvě vedle sebe. A co se mi stávalo v Terminálu a stává se mi to občas doteď,
 
@@ -56,11 +56,11 @@
 
 **[11:44] Radek:** Hele, já tady zase budu, já s tebou budu trošičku nesouhlasit v rámci jako nějaké mojí specializace, digitalizace ve stavebnictví z posledních 15 let, tam je vlastně e-mail ta největší bolest. Ztrácí se ty informace, nikdy to nejde na toho člověka, na kterého to má jít. Za mě možná už konečně uzrál čas, a já jsem za to jenom rád, jestli to tak bude.
 
-## Jedno sdílené místo pravdy
+### Jedno sdílené místo pravdy
 
 **[12:07] Radek:** Nebude, těžko říct. Když se jako z těch komunikačních kanálů scukneme do jednoho, dvou, jo. A na té stavbě to je core, prostě tam většinou lidi něco zavoláš. Telefon, dobře, teď jsem si taky pořídil Plaud, je to pravda, to znamená, jako mám to synchronizovaný, dokážu s těma datama a s těma informacema dál pracovat, ale spousta lidí to má úplně stejně jako ty a já to mám naprosto stejně. Já položím telefon a první věc je, uuu, o čem jsem to vlastně s ním byl, je tam nějaký deadline a tak dále. Jedna z věcí, proč jsem si tu nalepovací krabičku koupil. Ale druhá věc je, že samozřejmě se ti ztrácejí ty informace v průběhu toho času. To znamená, za mě, a ty jsi o tom mluvil, Notion, Slack, cokoliv, jo, teoreticky nějaký jako Discord si umím jako představit, ale prostě nějaké jedno sdílené místo pravdy, nikoli vlastní e-mail, který máme každý zvlášť. Jsme trošičku jako odběhli od toho schvalování, ale jako souhlasím s tebou,
 
-## AI je kladivo: očekávání a promptování
+### AI je kladivo: očekávání a promptování
 
 **[13:04] Radek:** každý to tam totiž bude mít trošičku jiné. Každý vlastní. V rámci toho AI světa, vlastně jednoduše. Každý má totálně jiné očekávání. A to je za mě možná největší bolest, že někdo to přece nějak používá na absolutně všechno, ale třeba ani neumí dobře promptovat. Dobře, tak kdo dneska píše prompty, jako dobře, zvykám si je psát, ale nezná třeba ani základní pravidla pro tu práci s tím AI. Nejčastější věc, je to prostě centrální mozek lidstva, ví to všechno. Ježišmarja, neví. A očekávat to, že to ví a že se to dokáže trefit na první dobrou, je vlastně jako hrozně stresující. A ty nejenom firmy, ale ty lidi, kteří s tím pracují individuálně, vlastně nevyužívají plný potenciál toho nástroje. Je to furt nástroj. A já se s ním, já říkám, ale je to prostě kladivo.
 
@@ -68,7 +68,7 @@
 
 **[14:45] Lukáš:** No hlavně si myslím, že s tím neumí trošku ekonomicky pracovat. Ale přivádí mě to trošku k myšlence. Jako prostě možná tady popsat, jak my s tím jako pracujeme. Teď píšeš ty prompty, diktuješ ty prompty, povídáš si s tím, jak to používáš?
 
-## Diktování a voice mód v autě
+### Diktování a voice mód v autě
 
 **[14:59] Lukáš:** Já třeba osobně to kombinuju. Někdy je pro mě jednodušší napsat těch pět vět. Přece jenom píšu všema deseti, tak to není zase tak pomalý. Ale nejlepší, co se mi osvědčilo, je nadiktovat mu to a chtít po něm textovou odpověď. To znamená jako diktovat a nemluvit si. Co ale používám hodně a co si myslím, že na to je ChatGPT jako nepřekonatelný, je diskuze nebo konverzace, brainstorming. Kdy vlastně já si ho, když jedu autem, jezdím Praha–Liberec docela jako často, takže si ho pustím v autě, dám si to jako do sluchátek, to asi nemám, ale dám si to do sluchátek a povídám si s ním a brainstormuju. Jo, a brainstormuju, ale já jsem ještě jako třeba u Clauda, mě štve, že to neumí, že tam je prostě slyšet ta šílená angličtina, a ty si chceš povídat s někým, kdo mluví plynule. ChatGPT to trošku zlepšil, ale teď tam dává takový to hmm a rozumím ti a podobně. A když mu už stokrát řeknu... Ověří. Ano, ověří, to ověří, co se to.
 
@@ -82,7 +82,7 @@
 
 **[18:48] Radek:** Tak vlastně dřív to bylo tak, že když jsi měl ten jiný chytrý model, který s tebou přes voice mód mluvil, tak tolik nevyhledával. On vlastně primárně, ještě asi rok zpátky podle mě, nevyhledával na internetu. Bral to jenom čistě z té svojí hlavy, to znamená ta odpověď byla instantní, byla rychlá. Teď je tam to zamyslím se, ověřím, děkuji. A vlastně mě to takové jako sere. Jo, s loučením je toho plná kupa. Ani mě to nevštve, to mě fakt jako sere, že tam si s ním musíš furt neustále. A když se máš dozvědět nějakou informaci, taky to trvá. Ale za mě ta kombinace je to mluvené slovo. Podle nějakého měření, podle výzkumu je to třikrát efektivnější, než to psát. I když píšu všema deseti. Přece jenom já osobně přenesu daleko větší myšlenky, větší tok myšlenek, daleko košatější ty myšlenky. A on tam třeba dokáže leckdy i zachytit něco, co já do těch písmenek nedám. Takže namluvím do jednoho nástroje, druhý si to stáhne.
 
-## Hřbitov projektů a AI dopamin
+### Hřbitov projektů a AI dopamin
 
 **[19:44] Radek:** A pak už s tím pracuju jenom vlastně primárně s Claudem. Ale ten Claude si volá ostatní nástroje. Jo, jak to máme, jednu poznámku. Pokud byste to zkoušeli, nepoužívali, tak určitě se nebojte, že vám v tom přepisu dělá chyby.
 
@@ -94,7 +94,7 @@
 
 **[21:35] Radek:** vlastní potřebu. No, když se v tom jako zaplácáš natolik, že jenom vidíš, jak to hezky jako roste, jak baví tě sledovat, ten dopamin tam jako sype. No, teď to dojede do konce a teď je ta bolestivější část za mě, a to je, hele, tak jde to do nějaký produkce, budeme to nabízet jako nějakej produkt, budeme tam muset udělat nějakou bezpečnost, blablabla. No, ale jenom zjistíš, že už tam ten dopamin není, že, protože ten rychlej dopamin ti tam jako zase, tak zase dáš nějakou aplikaci. No, já jsem to vyřešil úplně jednoduše. Po asi 15 projektech, který jsem jako hodil do šuplíku, tak jsem si sednul s Claudem a ustanovili jsme si pravidla, že mám maximálně 3 projekty, který dělám souběžně, a nepustí mě do dalších. On mě teda pustí, když ho budu chtít přemlouvat, ale aspoň mi tam udělá ten vztyčený palec nebo ten prostředníček a řekne, hele, Radku, tam máš 3 projekty, ještě jsme je nedotáhli, buď zavři jeden, nebo druhej, nebo třetí, nebo všechny tři, a začneme dělat něco nového.
 
-## Use case: AI nákupní košík a 14 kg brambor
+### Use case: AI nákupní košík a 14 kg brambor
 
 **[22:30] Radek:** Poslední projekt, který jsem dělal a s horoucností dva dny zpátky, je AI nákupní košík. Potřebujeme nějakým způsobem optimalizovat výdaje, protože prostě inflace a ceny potravin vystřelily do nesmyslu, a kdo máte dvě děti a nakupujete tak jako já, že jdete do krámu a hm, tak tohle bych si asi tak nakoupil. Odcházíte s tím úplně narvaným košíkem jídla, který stojí 6 a půl tisíce, a za dva dny zjistíte, že nemáte doma co jíst, protože jako jídlo jste vlastně nekoupili. Tak teď jen na hody, že jo. Tak, tak, tak, a máš tam 20 čokoládiček, k tomu nějakou zmrzlinu a žádný jídlo. Nebo jako mraženou pizzu. Tak teď jsem vymyslel hezký nástroj, který mi bude dělat to, že my společně s dětmi sestavíme jídelníček na týden. On mi projede moje skladové zásoby, to, co mám v lednici, to, co je ve špajzu.
 
@@ -102,7 +102,7 @@
 
 **[24:17] Lukáš:** Je to tak, Seznam už tohle to testuje, to je jejich agentní nakupování, kdy si vlastně jenom naklikáš, co chceš, nebo asi mu jenom napíšeš, já jsem to teda ještě netestoval, napíšeš, co chceš, a on na Zboží.cz to vyhledá, dá ti to do košíku a ukáže ti jenom, vlastně tady máš košík, tady to zaplať.
 
-## Moneydesk a Claude místo vlastních aplikací
+### Moneydesk a Claude místo vlastních aplikací
 
 **[24:34] Lukáš:** Takže je možný, že to ten tvůj nástroj překoná. Já jsem samozřejmě za minulej rok jich udělal taky mraky, spoustu z nich nepoužívám, spoustu z nich používám občas, ale vlastně u většiny jsem zjistil, že ten Claude to udělá líp, jo. Já jsem stavěl svoji aplikaci Moneydesk na správu vlastně fakturace. Vlastně jsem se chtěl zeptat, jak je na tom tvůj, můj Moneydesk. Můj Moneydesk jsem, řekněme, pozastavil, protože jsem zjistil, že vlastně ten Claude to udělá líp, jo. No, já co potřebuji, potřebuji, aby mi připomněl faktury, aby mi poslal účetní prostě e-mail, vystav mi faktury na tohle, na tohle, na tohle s touhle částkou. A vlastně k tomu mi stačí jednoduchý schedule v Claudovi, který mi to každý první pátek v měsíci připomene. A připraví mi ten e-mail. Já mu tam jenom doplním, udělal jsem ještě tohle, a většinou v té konverzaci normálně pokračuju, že si ji otevřu a řeknu mu,
 
@@ -110,7 +110,7 @@
 
 **[26:25] Lukáš:** a já se tam dokážu připojit přes API jako rovnou a vlastně vyskočí mi zase schedule, stačí, a teď mi dej návrhy prostě na optimalizaci, já to projdu, většinou jako vylučující slova u těch vyhledávacích reklam, který třeba nastavujeme, tak on je docela hezky odchytává, mám tam napojený do toho Ahrefs, do toho Clauda, takže vím i ty klíčový slova, co se třeba hledají, nějaký objemy, samozřejmě k tomu používám Sklik taky, nebo Seznam hledání, a vlastně on to zvládne líp, než já bych to jako naprogramoval. K tomu jako každý týden mi chodí minimálně 3 nabídky na super AI systém, že někdo vyvinul a že chtějí spolupracovat a že to mám dostat ke svým klientům, asi trošku to znáte, to, že to je nelegální, tím, ale to už nikoho nezajímá, to, že na těch jejich stránkách vlastně není základní označení vlastníka těch stránek, což je jako povinnej údaj v Čechách, tak to na mě už nepůsobí, už tohle, když tam ty lidi nemají, tak já nevím, kolik dalších důvodů, že na mě nepůsobí důvěryhodně,
 
-## Jak se dostat k prvnímu platícímu zákazníkovi
+### Jak se dostat k prvnímu platícímu zákazníkovi
 
 **[27:24] Lukáš:** projekt, který je založený na bezpečnosti s klientskýma datama, tak to trošku od toho jdu jako pryč. Ale abych se dostal k té myšlence, těch projektů je teď jako mraky, a já si myslím, že postupně umírají. Ono nejhorší, a to mi možná potvrdíš ty, je dostat se k prvnímu platícímu zákazníkovi. Máš super skvělý projekt, a teď ho jen dostat k lidem.
 
@@ -120,7 +120,7 @@
 
 **[29:15] Radek:** která bude tahat jeho interní data. Pokud to dělá dobře, dělá to s nějakým jako IT, ale samozřejmě si to může jako nabastlit úplně jako na svým notebooku, ale vlastně dostane za dva dny to, za co ta firma ještě loni platila jako třeba dva miliony ročně. A on si to udělá za dva dny. A to je podle mě ta největší bolest těch firem, který nabízejí tyhle řešení. Každej si dneska dokáže udělat CRM, každej si dneska dokáže udělat nějaký ticketovací a potiketovací prostě nástroj na e-maily. V uvozovkách každej. Teoreticky, když dostane 8hodinový školení, a teď se nám otvírá Pandořina skříňka školení AI, a budu rád, když ji odložíme třeba až na příští setkání. Protože samozřejmě ten, kdo s AI pracuje, ti řekne, AI tě nejlíp naučí, jak pracovat s AI. Naprosto s tím souhlasím. Ale 95 % lidí to používá jako lepší Google, kterému ještě ke všemu naprosto věří.
 
-## Platit za Fakturoid, nebo si to postavit?
+### Platit za Fakturoid, nebo si to postavit?
 
 **[30:14] Radek:** Ale tyhle ty lidi si pak samozřejmě takovéhle nástroje nenapromptujou. Neřeší žádný vazby, neřeší žádnou bezpečnost. Dneska už ty nástroje to samozřejmě dělají jako samy, ať už se bavíme o Lovablu, o Macaly nebo o něčem jako dalším. Ale zpátky k té myšlence. Dneska nepotřebuješ platit za software stovky, desítky tisíc měsíčně za nějaký fíčko, za nějaký výpalný, když si to dokážeš udělat sám. Tím se dostávám k tomu Moneydesku. Mně přišla teď faktura za Fakturoid. Mám ten nejvyšší, to je přes 5,5 tisíce bez daně nebo kolik to je. A já reálně přemýšlím, jestli jim to zaplatím, nebo nezaplatím, protože Claude mi dělá totálně veškeré účetnictví. Platím ho vlastně za to, že si tam dokážu udělat DPH, dokážu si tam udělat měsíční výkazy, dokážu si tam udělat kontrolní hlášení, což teoreticky dokážu naučit během pár hodin i toho svýho Clauda.
 
@@ -128,7 +128,7 @@
 
 **[32:04] Lukáš:** Já ti tady v tom budu trošku oponovat. Ono, spoustu aplikací si dneska uděláš sám,
 
-## Bezpečnost a vlastní e-shop vs. Shoptet
+### Bezpečnost a vlastní e-shop vs. Shoptet
 
 **[32:10] Lukáš:** trošku je tam problém s bezpečností, to se ví, protože ty jako člověk, nebo já jako člověk, který se bezpečnosti aplikací jako nevěnuje, má o tom základní povědomí, takže samozřejmě nemá ty kritické chyby, ale věřím, že do těch mých aplikací by se někdo asi dokázal dostat, kdyby se tomu věnoval pár hodin. Do těch mých HTML stránek asi ne, protože HTML si každý zobrazí přes prohlížeč, to nevadí. Nicméně, tam je vždycky asi dobré se zamyslet nad tím, vyplatí se mi to? Ano, pokud jsi zmínil firmu, která ušetří 2 miliony, to se vyplatí. Ale já jsem se nedávno bavil jako s člověkem, který říkal, já si tady dělám svoji e-shopovou platformu. A já jsem říkal, super, a máš to na 50 produktů, jsou tady věci jako, já jsem Shoptet partner, tak ho nechci úplně propagovat, ale je tady třeba jako Shoptet. A říkal jsem mu, a stojí ti to za to, že ti to Shoptet, vlastně to, co si tady děláš několik hodin, budeš to tady dělat, pak, dobrý, nikomu nebudeš platit, ale budeš muset řešit všechny novely, všechny...
 
@@ -136,7 +136,7 @@
 
 **[34:01] Radek:** Naprosto s tebou souhlasím. Samozřejmě je to o té účelnosti.
 
-## Hodinovka vs. předplatné
+### Hodinovka vs. předplatné
 
 **[34:06] Radek:** Jo, a druhá věc je, pojďme se podívat zpátky k Robertu Vlachovi, Na volné noze. Prostě pokud si to, a je to základní podnikatelské pravidlo, který prostě ve světě AI se jako velmi rádo zapomíná. A zapomíná se proto, protože ten dopamin tady v zóně, to se jako z tebe stříká. Ty chceš, že jo, ty chceš si vytvořit tady jako svůj Fakturoid. A teď tam vidíš ty grafy a všechno. No jo, ale přepočítej si to na svoji hodinovku, je to úplně jednoduchá matematika. Tak prostě si, že moje hodinovka, plácnu, je 1000 Kč a já nad tím strávím každý měsíc, dejme tomu, hodinku nebo něco, když tam s ním budu promptovat, budu se s ním o tom bavit a tak dále. Tak jsem na jednoduše 12 000 Kč a na předplatném mě to stojí 6000 Kč. To znamená, že jsem jako 6000 Kč v mínusu v rámci cashflow a zároveň jsem ale mínus 12 hodin ve svým čase, který můžu prodat někam dál. A nemusím ho prodávat a můžu ho investovat třeba do rodiny nebo do svejch priorit, který mám. Takže s tebou naprosto souhlasím v tom, že to je zase podívat se na to.
 
@@ -148,36 +148,24 @@
 
 **[37:15] Lukáš:** Ty chceš fíčko, stejně jako to chtějí ty velký firmy. A to si budeme jako povídat. Já, kdybych si postavil svoji e-shopovou platformu, která bude super duper vyladěná, tak já stejně nikdy nebudu konkurovat Shoptetu. Mně to prostě nedává smysl ani pro moje klienty. Pak je tam ta zastupitelnost. Pokud já si to zbastlím tady na koleni, budu se o to starat a za rok, za dva si řeknu, nebo za rok si řeknu, tyjo, hele, mě už to nebaví, já jdu dělat něco jinýho. Co bude dělat ten klient, co mi platil? Já mu řeknu, platforma končí, dělejte si to, jak chcete. OK, tak teď ten klient má na tom postavený svůj byznys a najednou musí během dvou, tří měsíců řešit stejně ten byznys někde jinde. Takže mi tam jde o to i ta... Takže si to udělá tam sám, ale to... Jo, tady máte, zaplaťte si za dvacet dolarů Clauda a on vám to bude spravovat každý měsíc, no. Jasně, ale to je to, co jsem říkal. Pokud tomu nerozumíš, tak se do toho úplně jako nepouštěj. To znamená, já vidím spoustu, a ty taky, spoustu webových stránek, co si postavili lidi, který tomu nerozumí. Vypadá to otřesně, vypadá to hrozně, jsou tam nedostatky UXový, všechno. Dobrý, pokud si to děláš pro sebe, vyhovuje ti to, používej to, ale nemůžeš to prodávat dál. Tam vždycky musí být nějaký fachman.
 
-## Spam nabídky AI služeb bez IČO
+### Závěr
 
-**[38:32] Lukáš:** Jo, tady se jenom zastavím, díky.
+**[38:32] Lukáš:** Já myslím, že to je taková hezká tečka za dnešním povídáním. Máš k tomu nějakou poslední, a upozorňuju, poslední jednu, jednu větu, kterou bys chtěl jako předat?
 
-**[38:34] Radek:** Je totiž za mě velkej rozdíl mezi tím, jestli to budu prodávat, anebo jestli to mám pro sebe. Tak. Jo, a ty jsi to vlastně zmiňoval, když ti... a chodí mi to taky, jo. Hele, tady jsme si našli váš web a chceme ho tady zpracovat. A za prvý si nikdo ten web nepřečet, jo. Já mám svůj web Ráďo se děje, kde jsou prostě moje projekty. Není to žádný prodejní, žádný, jako tam není žádný prodejní kanál. To je prostě jenom, já si tam schovávám nějaký svoje věci. A občas se s tím jako chlubím nějakým lidem, když jim potřebuju říct, kdo jsem. A teď ti přijde: Našli jsme váš web Ráďo se děje. Tady, abyste optimalizovali vaše prodeje, přesně. Otevřeš ty jejich webovky, kde chybí v patičce jako IČO, na koho se mám obrátit a tak dále. Vlastně to odporuje absolutně české legislativě a oni tě do něčeho tlačí a snaží se ti prodat něco, co jako zcela reálně vím, že je zbastlený. V pohodě, ať je to zbastlený. Ale ať mi to všechno sakra neprodávají, nebo respektive ty lidi, jako jsem já, jako jseš ty a jako je část té naší bubliny,
+**[38:44] Lukáš:** Ne, možná nějaký shrnutí, protože dneska, když dáš knížku AI, tak ono ti zase samozřejmě dokáže shrnout knížku do jedné věty. A máš ty něco takovýho? Dokážeš něco takovýho?
 
-**[39:33] Radek:** tak ty prostě to prokouknou. Ale spousta lidí, najednou ty na ně uděláš bubu, tady něco jako nesplňujete, nebo něco, a ty lidi si koupí službu, která je absolutně jako k ničemu. A teď ještě může být i proti zákonu. Proto já bych do toho v životě nešel. Přesně, jako chci dělat za rok to stejné? Chci tady jako produkovat software? Ne, dělám si prostě svoje aplikace, které jsou pro mě, které já si můžu udržovat. Popřípadě můžu zabít prostě, kdykoliv budu chtít. Vyšlo to, Moneydesk, můj, něco podobného. Měl jsem taky takové jako sledování rodinného rozpočtu. Hele, dneska jsem to zabil. Byla to hezká vymazlená aplikace, na kterou jsem strávil jako měsíc práce. Dneska mi ji dělá Claude a házím to do denního dashboardu, který mám v rámci druhého mozku. Udělal jsem si svůj druhý mozek, který mám napropojený na Obsidian, mám tam napropojený samozřejmě svoji fakturaci, mám tam napropojený svoje zakázky. A celý to mám v jednom dashboardu, který si ale zpracovávám já. Ukazuju lidem na školení, jak si takovýhle dashboard můžou udělat taky v rámci svého OSVČ,
+**[38:55] Radek:** Jo, takže to budeme dělat tak, že podcasty mají na konci, tak my budeme mít TL;DR na konci, jo?
 
-## Co bude za rok a půl
+**[39:02] Lukáš:** Já ani nevím, že mají takovou hudbu, ale dobře, pojď. Já bych to tomu asi hledal. TL;DR. Já bych to předal nejdřív tobě. Nestavte něco, co nikdo jiný nevyužije. Teoreticky. Já jsem to řekl blbě. Já bych to řekl blbě. Nestavte něco, o čem si sami nejste jistí, že využijete. Já na to navážu. Postavte si i to, o čem si nejste jistí, jestli to využijete. Ve chvíli, kdy se to učíte.
 
-**[40:34] Radek:** nebo svého malého týmu, kdy ty data mají prostě uvnitř toho ekosystému. A důsledně bych jako nedoporučoval nikomu, kdo nemá reálnou zkušenost, aby tohle prodával. A hlavně, tam je ten byznys. Jako reálně může trvat půl roku, rok, možná dva roky. A co bude za rok a půl, nikdo z nás neví. Bavíme se tady o AI, bavíme se tady o agentních systémech, bavíme se tady o automatizaci. Elon Musk mluví o tom, že prostě do roku 2035 nebudou žádný peníze. A ty zase nešel vyrábět softwarovou, nebo vytvářet softwarovou firmu s produktem, který si jako dneska nabastlíš za hodinu prostě s Claudem.
+**[39:35] Radek:** A ve chvíli, kdy chcete, aby vám to nežralo ten čas
 
-**[41:17] Lukáš:** Já myslím, že to je taková hezká tečka za dnešním povídáním. Máš k tomu nějakou poslední, a upozorňuju, poslední jednu, jednu větu, kterou bys chtěl jako předat?
+**[39:38] Radek:** a jenom vám to jako nesypalo levnej dopamin do vašich receptorů, tak si vezměte use case, který vás trápí. Vyvajbujte to, používejte to. Ať je to jednoúčelová aplikace s lokálníma datama, ideálně, a někde zavřená v nějakém vašem tenantu. Ale zkoušejte to.
 
-## Závěr
+**[40:00] Lukáš:** Já bych tě přerušil. To není jedna věta. Je to víc vět. Já bych to, tvoji větu, zjednodušil, stejně jako to i já, jako dělejte to.
 
-**[41:31] Lukáš:** Ne, možná nějaký shrnutí, protože dneska, když dáš knížku AI, tak ono ti zase samozřejmě dokáže shrnout knížku do jedné věty. A máš ty něco takovýho? Dokážeš něco takovýho?
+**[40:09] Radek:** Dělejte to. Dělejte to, zkoušejte to a nebojte se toho. Protože není nic horšího, než se bát, že vám AI bere práci, a vy jenom na to budete koukat. Ona ji bere všem. Ale není nic horšího než jen koukat.
 
-**[41:43] Radek:** Jo, takže to budeme dělat tak, že podcasty mají na konci, tak my budeme mít TL;DR na konci, jo?
+**[40:25] Lukáš:** S kafem v ruce. Já vám děkuji, že jste doposlouchali až sem, a uslyšíme se zase příště.
 
-**[41:50] Lukáš:** Já ani nevím, že mají takovou hudbu, ale dobře, pojď. Já bych to tomu asi hledal. TL;DR. Já bych to předal nejdřív tobě. Nestavte něco, co nikdo jiný nevyužije. Teoreticky. Já jsem to řekl blbě. Já bych to řekl blbě. Nestavte něco, o čem si sami nejste jistí, že využijete. Já na to navážu. Postavte si i to, o čem si nejste jistí, jestli to využijete. Ve chvíli, kdy se to učíte.
-
-**[42:23] Radek:** A ve chvíli, kdy chcete, aby vám to nežralo ten čas
-
-**[42:26] Radek:** a jenom vám to jako nesypalo levnej dopamin do vašich receptorů, tak si vezměte use case, který vás trápí. Vyvajbujte to, používejte to. Ať je to jednoúčelová aplikace s lokálníma datama, ideálně, a někde zavřená v nějakém vašem tenantu. Ale zkoušejte to.
-
-**[42:47] Lukáš:** Já bych tě přerušil. To není jedna věta. Je to víc vět. Já bych to, tvoji větu, zjednodušil, stejně jako to i já, jako dělejte to.
-
-**[42:56] Radek:** Dělejte to. Dělejte to, zkoušejte to a nebojte se toho. Protože není nic horšího, než se bát, že vám AI bere práci, a vy jenom na to budete koukat. Ona ji bere všem. Ale není nic horšího než jen koukat.
-
-**[43:12] Lukáš:** S kafem v ruce. Já vám děkuji, že jste doposlouchali až sem, a uslyšíme se zase příště.
-
-**[43:18] Radek:** Díky za první díl. Buďte nám oporou a podporujte nás. Díky. Čau.
+**[40:31] Radek:** Díky za první díl. Buďte nám oporou a podporujte nás. Díky. Čau.

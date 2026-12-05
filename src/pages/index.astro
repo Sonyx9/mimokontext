@@ -3,14 +3,11 @@ import Base from '../layouts/Base.astro';
 import Lomitka from '../components/Lomitka.astro';
 import YouTube from '../components/YouTube.astro';
 import Ikona from '../components/Ikona.astro';
+import { grafHlavni } from '../data/seo';
 import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, urlDilu, ytVideo, u, aktivni, vydano } from '../data/podcast';
 
 const posledni = dily[0];
-const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'PodcastSeries', name: 'Mimo kontext', inLanguage: 'cs',
-  description: 'Podcast o AI v reálné práci.', sameAs: [odkazy.youtube],
-  author: [{ '@type': 'Person', name: 'Lukáš Koula' }, { '@type': 'Person', name: 'Radek Moťka' }],
-}];
+const jsonLd = [grafHlavni()];
 ---
 <Base
   title="Mimo kontext – podcast o AI v reálné práci | Lukáš Koula & Radek Moťka"
@@ -38,7 +35,7 @@ const jsonLd = [{
         </div>
 
         <article class="nejnovejsi">
-          <YouTube id={posledni.youtubeId} nazev={posledni.nazev} />
+          <YouTube id={posledni.youtubeId} nazev={posledni.nazev} prednostne />
           <span class="lbl">{vydano(posledni) ? 'Nejnovější díl' : 'Připravujeme'} · Ep. {posledni.cislo} · {datumCz(posledni.datum)} · {posledni.delka}</span>
           <h2>{vydano(posledni) ? <a href={urlDilu(posledni)}>{posledni.nazev}</a> : posledni.nazev}</h2>
           <p class="nejnovejsi__popis">{posledni.shrnuti}</p>

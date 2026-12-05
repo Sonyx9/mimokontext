@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Lomitka from '../components/Lomitka.astro';
 import { odkazy, u } from '../data/podcast';
 ---
-<Base title="Stránka nenalezena | Mimo kontext" description="Tahle stránka je mimo kontext – a mimo web.">
+<Base title="Stránka nenalezena | Mimo kontext" description="Tahle stránka je mimo kontext – a mimo web." canonical={false}>
   <section class="sekce">
     <div class="wrap nenalezeno">
       <span class="stitek"><Lomitka /> 404</span>

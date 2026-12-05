@@ -4,6 +4,7 @@ import Lomitka from '../../components/Lomitka.astro';
 import YouTube from '../../components/YouTube.astro';
 import Ikona from '../../components/Ikona.astro';
 import DilPripravujeme from '../../components/DilPripravujeme.astro';
+import { ID, abs, urlAbs, obrazekDilu, odkazOsob } from '../../data/seo';
 import { dily, odkazy, datumCz, sekundy, urlDilu, ytVideo, u, aktivni, vydano, type Dil } from '../../data/podcast';
 
 // Přepisy: src/content/prepisy/{slug}.md
@@ -26,56 +27,61 @@ const minuty = parseInt(d.delka) || 0;
 
 const title = `${d.nazev} | Mimo kontext ${d.cislo}`;
 const description = d.shrnuti;
-const jsonLd: object[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'PodcastEpisode',
-    name: d.nazev,
-    episodeNumber: Number(d.cislo),
-    datePublished: d.datum,
-    description: d.shrnuti,
-    inLanguage: 'cs',
-    ...(minuty && { timeRequired: `PT${minuty}M` }),
-    partOfSeries: { '@type': 'PodcastSeries', name: 'Mimo kontext', sameAs: [odkazy.youtube] },
-    actor: [{ '@type': 'Person', name: 'Lukáš Koula' }, { '@type': 'Person', name: 'Radek Moťka' }],
-    ...(textPrepisu && { transcript: textPrepisu }),
-  },
-  ...(d.youtubeId ? [{
-    '@context': 'https://schema.org',
-    '@type': 'VideoObject',
-    name: d.nazev,
-    description: d.shrnuti,
-    uploadDate: d.datum,
-    thumbnailUrl: `https://i.ytimg.com/vi/${d.youtubeId}/hqdefault.jpg`,
-    embedUrl: `https://www.youtube-nocookie.com/embed/${d.youtubeId}`,
-    ...(minuty && { duration: `PT${minuty}M` }),
-    ...(textPrepisu && { transcript: textPrepisu }),
-    hasPart: d.kapitoly.map((k, i) => ({
-      '@type': 'Clip', name: k.nazev, startOffset: sekundy(k.cas),
-      ...(d.kapitoly[i + 1] && { endOffset: sekundy(d.kapitoly[i + 1].cas) }),
-      url: ytVideo(d, k.cas),
-    })),
-  }] : []),
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Mimo kontext', item: u('/') },
-      { '@type': 'ListItem', position: 2, name: 'Díly', item: u('/#dily') },
-      { '@type': 'ListItem', position: 3, name: `Ep. ${d.cislo}` },
-    ],
-  },
-];
----
+const urlDiluAbs = urlAbs(d);
+const vydaniIso = d.zverejneni ?? `${d.datum}T00:00:00+01:00`;
+const delkaIso = d.delkaIso ?? (minuty ? `PT${minuty}M` : undefined);
+const obrazek = obrazekDilu(d);
+const jsonLd: object[] = [{
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage', '@id': urlDiluAbs, url: urlDiluAbs, name: title, description, inLanguage: 'cs',
+      isPartOf: { '@id': ID.web }, primaryImageOfPage: obrazek,
+      mainEntity: { '@id': `${urlDiluAbs}#epizoda` }, breadcrumb: { '@id': `${urlDiluAbs}#drobecky` },
+    },
+    {
+      '@type': 'PodcastEpisode', '@id': `${urlDiluAbs}#epizoda`, url: urlDiluAbs,
+      name: d.nazev, episodeNumber: Number(d.cislo), datePublished: vydaniIso,
+      description: d.shrnuti, inLanguage: 'cs', image: obrazek,
+      ...(delkaIso && { timeRequired: delkaIso }),
+      partOfSeries: { '@id': ID.serial },
+      actor: odkazOsob,
+      ...(d.youtubeId && { associatedMedia: { '@id': `${urlDiluAbs}#video` } }),
+      ...(textPrepisu && { transcript: textPrepisu }),
+    },
+    ...(d.youtubeId ? [{
+      '@type': 'VideoObject', '@id': `${urlDiluAbs}#video`,
+      name: d.nazev, description: d.shrnuti, uploadDate: vydaniIso,
+      thumbnailUrl: [obrazek, `https://i.ytimg.com/vi/${d.youtubeId}/hqdefault.jpg`],
+      embedUrl: `https://www.youtube-nocookie.com/embed/${d.youtubeId}`,
+      url: ytVideo(d),
+      ...(delkaIso && { duration: delkaIso }),
+      inLanguage: 'cs',
+      hasPart: d.kapitoly.map((k, i) => ({
+        '@type': 'Clip', name: k.nazev, startOffset: sekundy(k.cas),
+        ...(d.kapitoly[i + 1] && { endOffset: sekundy(d.kapitoly[i + 1].cas) }),
+        url: ytVideo(d, k.cas),
+      })),
+    }] : []),
+    {
+      '@type': 'BreadcrumbList', '@id': `${urlDiluAbs}#drobecky`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Mimo kontext', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: `Ep. ${d.cislo}`, item: urlDiluAbs },
+      ],
+    },
+  ],
+}];
+------
 {pripravujeme ? <DilPripravujeme d={d} /> : (
-<Base title={title} description={description} ogType="article" jsonLd={jsonLd}>
+<Base title={title} description={description} ogType="article" jsonLd={jsonLd} image={obrazek} imageAlt={`Náhled dílu ${d.cislo}: ${d.nazev}`} imageW={1280} imageH={720}>
   <section class="sekce">
     <div class="wrap stack" data-yt-scope>
       <nav class="drobecky" aria-label="Drobečková navigace"><a href={u('/#dily')}>Díly</a><span aria-hidden="true">/</span><span>Ep. {d.cislo}</span></nav>
 
       <div class="hlava">
         <div class="hlava__video">
-          <YouTube id={d.youtubeId} nazev={d.nazev} />
+          <YouTube id={d.youtubeId} nazev={d.nazev} prednostne />
         </div>
         <div class="hlava__text">
           <span class="stitek"><Lomitka /> díl {d.cislo} · {datumCz(d.datum)} · {d.delka}</span>
@@ -206,8 +212,8 @@ const jsonLd: object[] = [
 
   .prepis-wrap { display: flex; flex-direction: column; gap: 24px; max-width: calc(760px + 64px); }
   .prepis { font-size: 17px; line-height: 1.7; color: #222; }
-  .prepis :global(h2) { font-size: 20px; margin: 32px 0 8px; }
-  .prepis :global(h2:first-child) { margin-top: 0; }
+  .prepis :global(h3) { font-size: 20px; margin: 32px 0 8px; }
+  .prepis :global(h3:first-child) { margin-top: 0; }
   .prepis :global(p) { margin: 0 0 14px; }
   .prepis :global(strong) { font-weight: 700; }
   .prepis-box { display: flex; flex-direction: column; gap: 20px; }

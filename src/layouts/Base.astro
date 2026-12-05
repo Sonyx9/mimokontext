@@ -8,9 +8,12 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { u } from '../data/podcast';
+import { ogObrazek } from '../data/seo';
 
-interface Props { title: string; description: string; ogType?: string; jsonLd?: object[]; noindex?: boolean }
-const { title, description, ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
+interface Props { title: string; description: string; ogType?: string; jsonLd?: object[]; noindex?: boolean; canonical?: boolean; image?: string; imageAlt?: string; imageW?: number; imageH?: number }
+const { title, description, ogType = 'website', jsonLd = [], noindex = false, canonical = true, image = ogObrazek, imageAlt = 'Mimo kontext – podcast o AI v reálné práci', imageW = 1200, imageH = image === ogObrazek ? 630 : 720 } = Astro.props;
+const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const indexovat = canonical && !noindex;
 ---
 <!doctype html>
 <html lang="cs">
@@ -20,14 +23,22 @@ const { title, description, ogType = 'website', jsonLd = [], noindex = false } =
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex && <meta name="robots" content="noindex" />}
-  {Astro.site && !noindex && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+  {url && indexovat && <link rel="canonical" href={url} />}
   <meta property="og:type" content={ogType} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
+  {url && indexovat && <meta property="og:url" content={url} />}
+  <meta property="og:image" content={image} />
+  <meta property="og:image:width" content={String(imageW)} />
+  <meta property="og:image:height" content={String(imageH)} />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:locale" content="cs_CZ" />
   <meta property="og:site_name" content="Mimo kontext" />
   <meta name="theme-color" content="#111111" />
   <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+  <link rel="icon" href={u('/favicon-48.png')} type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
   {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body>

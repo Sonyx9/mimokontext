@@ -1,13 +1,14 @@
 ---
 // Lehké vložení YouTube: do kliknutí jen náhled + červené Play (žádný iframe, rychlé načtení).
 // Po kliknutí se vloží přehrávač z youtube-nocookie.com. Kapitoly s data-yt-start ho přetočí na daný čas.
-interface Props { id?: string; nazev: string; male?: boolean }
-const { id, nazev, male = false } = Astro.props;
+interface Props { id?: string; nazev: string; male?: boolean; prednostne?: boolean }
+// prednostne = náhled na první obrazovce (LCP) → načíst hned, ne líně
+const { id, nazev, male = false, prednostne = false } = Astro.props;
 ---
 {id ? (
   <div class:list={['yt', { 'yt--male': male }]} data-yt={id}>
     <button type="button" class="yt__nahled" aria-label={`Přehrát video: ${nazev}`}>
-      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading={prednostne ? 'eager' : 'lazy'} fetchpriority={prednostne ? 'high' : undefined} width="480" height="360" />
       <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z" fill="currentColor"></path></svg></span>
     </button>
   </div>

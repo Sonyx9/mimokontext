@@ -19,7 +19,7 @@ npm run build    # hotový web ve složce dist/ → nahrát na hosting
   - `slug` = adresa podstránky dílu, např. `01-vibe-coding-hrbitov` → `/dily/01-vibe-coding-hrbitov/`
 - **Přepis dílu:** `src/content/prepisy/{slug}.md` – vzor je v `01-vibe-coding-hrbitov.md`
   - každá replika = odstavec `**[12:30] Lukáš:** text`
-  - mezinadpisy `## Název kapitoly` rozdělí přepis podle kapitol
+  - mezinadpisy `### Název kapitoly` (H3 – pod sekcí „přepis dílu“) rozdělí přepis podle kapitol
   - když soubor chybí, na stránce je „Přepis doplníme po vydání dílu.“
 - **Texty sekcí:** `src/pages/index.astro`
 - **Barvy a písmo:** `src/styles/global.css` (limetka `#C8F23A`, černá `#111`)

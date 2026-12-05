@@ -20,6 +20,7 @@ export type Dil = {
   datum: string; // ISO, např. 2026-12-18
   zverejneni?: string; // kdy se objeví podstránka dílu, např. '2026-12-08T10:00:00+01:00' (bez toho datum v 00:00 českého času)
   delka: string; // např. "25 min"
+  delkaIso?: string; // přesná délka videa pro JSON-LD, např. PT40M37S
   youtubeId?: string; // ID videa, např. dQw4w9WgXcQ
   spotify?: string;
   apple?: string; // odkaz na epizodu v Apple Podcasts
@@ -43,9 +44,10 @@ export const dily: Dil[] = [
     nazev: 'Vibe coding hřbitov: AI appky, které nakonec udělal líp Claude',
     datum: '2026-12-08',
     zverejneni: '2026-12-08T10:00:00+01:00', // do 8. 12. 10:00 má díl jen předběžnou stránku „připravujeme“ (noindex) a z HP na ni nevede odkaz – web se v tu dobu sám přestaví (.github/workflows/deploy.yml, cron)
-    delka: '43 min',
+    delka: '41 min',
+    delkaIso: 'PT40M37S',
     temata: ['AI & agenti', 'Vibe coding', 'Slepé uličky'],
-    shrnuti: 'Nahradí Tě AI? Co už dnes umělá inteligence dělá za nás, proč na konci musí zůstat člověk a jestli je e-mail v době AI agentů korporátní přežitek.',
+    shrnuti: 'AI košík, který objednal 14 kg brambor, vlastní appky, které nakonec líp udělal Claude, a kdy se vyplatí appku postavit a kdy zaplatit předplatné.',
     popis: [
       'Nahradí Tě AI? V prvním dílu podcastu Mimo kontext řešíme, co už dnes umělá inteligence dělá za nás, proč na konci každého řetězce musí zůstat člověk a jestli je e-mail v době AI agentů jen korporátní přežitek.',
       'V druhé půlce otevíráme hřbitov našich AI projektů: AI nákupní košík, který napoprvé objednal 14 kg brambor, vlastní aplikace, které nakonec udělá líp Claude, a hlavně otázka, kdy se vyplatí aplikaci si postavit a kdy prostě zaplatit předplatné.',
@@ -66,9 +68,7 @@ export const dily: Dil[] = [
       { cas: '30:15', nazev: 'Platit za Fakturoid, nebo si to postavit?' },
       { cas: '32:11', nazev: 'Bezpečnost a vlastní e-shop vs. Shoptet' },
       { cas: '34:07', nazev: 'Hodinovka vs. předplatné' },
-      { cas: '38:32', nazev: 'Spam nabídky AI služeb bez IČO' },
-      { cas: '40:34', nazev: 'Co bude za rok a půl' },
-      { cas: '41:32', nazev: 'Závěr' },
+      { cas: '38:32', nazev: 'Závěr' },
     ],
     nastroje: ['Claude', 'ChatGPT', 'Gemini', 'Codex', 'Plaud', 'Notion', 'Trello', 'Slack', 'Fakturoid', 'Ahrefs', 'Google Ads', 'Shoptet'],
     useCase: [
@@ -76,7 +76,6 @@ export const dily: Dil[] = [
       { nazev: 'Moneydesk – vlastní aplikace na fakturaci', kdo: 'Lukáš', nastroje: 'vlastní aplikace → Claude (schedule)', vysledek: 'slepa', cas: '24:34' },
       { nazev: 'Návrhy optimalizace Google Ads přes API', kdo: 'Lukáš', nastroje: 'Claude Cowork, Google Ads API, Ahrefs', vysledek: 'povedlo', cas: '25:30' },
       { nazev: 'Účetnictví a faktury místo placené aplikace', kdo: 'Radek', nastroje: 'Claude, Fakturoid, MCP', vysledek: 'povedlo', cas: '30:15' },
-      { nazev: 'Aplikace na rodinný rozpočet', kdo: 'Radek', nastroje: 'vlastní aplikace → Claude dashboard', vysledek: 'slepa', cas: '39:34' },
     ],
   },
 ];
