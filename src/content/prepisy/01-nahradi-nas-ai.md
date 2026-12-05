@@ -125,7 +125,7 @@
 
 **[40:34]** nebo svého malého týmu, kdy ty data mají prostě uvnitř toho ekosystému. A důsledně bych jako nedoporučoval nikomu, kdo nemá reálnou zkušenost, aby tohle prodával. A hlavně, tam je ten byznys. Jako reálně může trvat půl roku, rok, možná dva roky. A co bude za rok a půl, nikdo z nás neví. Bavíme se tady o AI, bavíme se tady o agentních systémech, bavíme se tady o automatizaci. Elon Musk mluví o tom, že prostě do roku 2035 nebudou žádný peníze. A ty zase nešel vyrábět softwarovou, nebo vytvářet softwarovou firmu s produktem, který si jako dneska nabastlíš za hodinu prostě s Claudem. Já myslím, že to je taková hezká tečka za dnešním povídáním. Máš k tomu nějakou poslední, a upozorňuju, poslední jednu, jednu větu, kterou bys chtěl jako předat?
 
-## TL;DR na závěr
+## Závěr
 
 **[41:32]** Ne, možná nějaký shrnutí, protože dneska, když dáš knížku AI, tak ono ti zase samozřejmě dokáže shrnout knížku do jedné věty. A máš ty něco takovýho? Dokážeš něco takovýho? Jo, takže to budeme dělat tak, že podcasty mají [?] na konci, tak my budeme mít TL;DR na konci, jo? Já ani nevím, že mají takovou hudbu, ale dobře, pojď. Já bych to tomu asi hledal. TL;DR. Já bych to předal nejdřív tobě. Nestavte něco, co nikdo jiný nevyužije. Teoreticky. Já jsem to řekl blbě. Já bych to řekl blbě. Nestavte něco, o čem si sami nejste jistí, že využijete. Já na to navážu. Postavte si i to, o čem si nejste jistí, jestli to využijete. Ve chvíli, kdy se to učíte. A ve chvíli, kdy chcete, aby vám to nežralo ten čas
 

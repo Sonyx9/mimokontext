@@ -63,7 +63,7 @@ export const dily: Dil[] = [
       { cas: '34:07', nazev: 'Hodinovka vs. předplatné' },
       { cas: '38:32', nazev: 'Spam nabídky AI služeb bez IČO' },
       { cas: '40:34', nazev: 'Co bude za rok a půl' },
-      { cas: '41:32', nazev: 'TL;DR na závěr' },
+      { cas: '41:32', nazev: 'Závěr' },
     ],
     nastroje: ['Claude', 'ChatGPT', 'Gemini', 'Codex', 'Plaud', 'Notion', 'Trello', 'Slack', 'Fakturoid', 'Ahrefs', 'Google Ads', 'Shoptet'],
     useCase: [
