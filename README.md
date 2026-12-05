@@ -27,7 +27,7 @@ npm run build    # hotový web ve složce dist/ → nahrát na hosting
 ## Před spuštěním (❓ otevřené)
 
 - [ ] Smazat `<meta name="robots" content="noindex, nofollow">` v `src/layouts/Base.astro` – teď je web schválně neindexovaný
-- [ ] Doména → `site` v `astro.config.mjs`
+- [x] Doména mimokontext.cz → `site` v `astro.config.mjs` + `public/CNAME`
 - [ ] Odkazy na Spotify, Apple Podcasts a kontaktní e-mail (`odkazy` v `src/data/podcast.ts`)
 - [ ] Fotky hostitelů (pole `foto`, WebP, stejné pozadí a světlo) a odkazy na LinkedIn
 - [ ] Napojit formuláře (newsletter, návrh tématu) – teď jen ukážou hlášku „zatím není napojený“

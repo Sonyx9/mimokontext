@@ -84,7 +84,7 @@ export const hoste = [
 
 // pomocné funkce
 export const vsechnyUseCase = dily.flatMap((d) => d.useCase.map((u) => ({ ...u, dil: d.cislo, slug: d.slug })));
-// Odkaz v rámci webu – počítá s podsložkou na GitHub Pages (base v astro.config.mjs)
+// Odkaz v rámci webu – počítá s případným `base` v astro.config.mjs
 // Odkaz je vyplněný (ne „#“ ani prázdný) – jinak se zobrazí jako neaktivní
 export const aktivni = (href?: string) => !!href && href !== '#';
 // Díl už vyšel (datum <= den buildu)
