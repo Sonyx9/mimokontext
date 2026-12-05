@@ -89,6 +89,7 @@ const jsonLd = [{
               <div class="dil__akce">
                 {vydano(d) && <a class="btn btn--cerna btn--male" href={urlDilu(d)}>Detail dílu</a>}
                 <a class="btn btn--yt btn--male" href={ytVideo(d)}>YouTube</a>
+                {aktivni(d.spotify) && <a class="btn btn--male" href={d.spotify}>Spotify</a>}
               </div>
             </article>
           ))}
