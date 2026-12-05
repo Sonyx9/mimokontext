@@ -29,7 +29,7 @@ npm run build    # hotový web ve složce dist/ → nahrát na hosting
 
 - [x] noindex vypnutý (5. 12. 2026)
 - [x] Doména mimokontext.cz → `site` v `astro.config.mjs` + `public/CNAME`
-- [ ] Odkaz na Spotify a kontaktní e-mail (`odkazy` v `src/data/podcast.ts`)
+- [x] Spotify pořad · [ ] kontaktní e-mail (`odkazy` v `src/data/podcast.ts`)
 - [ ] Fotky hostitelů (pole `foto`, WebP, stejné pozadí a světlo) a odkazy na LinkedIn
 - [ ] Napojit formuláře (newsletter, návrh tématu) – teď jen ukážou hlášku „zatím není napojený“
 - [ ] Odkaz na zásady ochrany osobních údajů k newsletteru
