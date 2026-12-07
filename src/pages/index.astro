@@ -246,13 +246,16 @@ const jsonLd = [grafHlavni()];
   .dil__meta { margin: 0; font-size: 14px; color: var(--text-3); }
   .dil__popis { margin: 0; font-size: 15px; color: var(--text-2); max-width: 46em; }
   .dil__akce { display: flex; gap: 10px; align-items: flex-start; }
-  .dil__akce .btn--ikona { width: 52px; height: 52px; min-height: 52px; }
-  .dil__akce :global(.ikona) { width: 28px; height: 28px; }
+  .dil__akce { align-self: center; }
+  .dil__akce .btn--ikona { width: 64px; height: 64px; min-height: 64px; border-radius: 12px; }
+  .dil__akce :global(.ikona) { width: 34px; height: 34px; }
   .dil__ikony { display: flex; gap: 8px; } /* ikonky platforem vedle sebe */
   @media (max-width: 760px) {
     .dil { grid-template-columns: auto 1fr; }
     .dil__cislo { font-size: 20px; }
-    .dil__akce { grid-column: 2; }
+    .dil__akce { grid-column: 2; align-self: start; }
+    .dil__akce .btn--ikona { width: 56px; height: 56px; min-height: 56px; }
+    .dil__akce :global(.ikona) { width: 30px; height: 30px; }
   }
 
   /* use case */
