@@ -41,16 +41,16 @@ export const dily: Dil[] = [
     slug: '01-vibe-coding-hrbitov',
     youtubeId: 'YRVvaLZGeJM',
     spotify: 'https://open.spotify.com/episode/1rZkJjMHLJoESiCtlvDM4h',
-    nazev: 'Vibe coding hřbitov: AI appky, které nakonec udělal líp Claude',
+    nazev: 'Vibe coding hřbitov: AI appky, které nakonec nahradil sám Claude',
     datum: '2026-12-08',
     zverejneni: '2026-12-08T10:00:00+01:00', // do 8. 12. 10:00 má díl jen předběžnou stránku „připravujeme“ (noindex) a z HP na ni nevede odkaz – web se v tu dobu sám přestaví (.github/workflows/deploy.yml, cron)
     delka: '41 min',
     delkaIso: 'PT40M37S',
     temata: ['AI & agenti', 'Vibe coding', 'Slepé uličky'],
-    shrnuti: 'AI košík, který objednal 14 kg brambor, vlastní appky, které nakonec líp udělal Claude, a kdy se vyplatí appku postavit a kdy zaplatit předplatné.',
+    shrnuti: 'AI košík, který objednal 14 kg brambor, vlastní appky, které nakonec nahradil sám Claude, a kdy se vyplatí appku postavit a kdy zaplatit předplatné.',
     popis: [
       'Nahradí Tě AI? V prvním dílu podcastu Mimo kontext řešíme, co už dnes umělá inteligence dělá za nás, proč na konci každého řetězce musí zůstat člověk a jestli je e-mail v době AI agentů jen korporátní přežitek.',
-      'V druhé půlce otevíráme hřbitov našich AI projektů: AI nákupní košík, který napoprvé objednal 14 kg brambor, vlastní aplikace, které nakonec udělá líp Claude, a hlavně otázka, kdy se vyplatí aplikaci si postavit a kdy prostě zaplatit předplatné.',
+      'V druhé půlce otevíráme hřbitov našich AI projektů: AI nákupní košík, který napoprvé objednal 14 kg brambor, vlastní aplikace, které nakonec nahradil sám Claude, a hlavně otázka, kdy se vyplatí aplikaci si postavit a kdy prostě zaplatit předplatné.',
     ],
     kapitoly: [
       { cas: '00:00', nazev: 'Úvod: Nahradí Tě AI?' },
