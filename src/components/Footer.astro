@@ -12,7 +12,10 @@ const rok = new Date().getFullYear();
       {aktivni(odkazy.apple) ? <a href={odkazy.apple}>AppleCast</a> : <span class="odkaz-brzy" title="Odkaz doplníme">AppleCast</span>}
       {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
     </nav>
-    <p class="paticka__copy">Provozovatel: Lukáš Koula, IČO 05433835 · Stránky vytvořil <a href="https://lukaskoula.com">Lukáš Koula</a> · © {rok} Všechna práva vyhrazena</p>
+    <div class="paticka__copy">
+      <p>Provozovatel: Lukáš Koula, se sídlem Selská&nbsp;612, 460&nbsp;01 Liberec · IČO&nbsp;05433835 · neplátce DPH · fyzická osoba podnikající podle živnostenského zákona, nezapsaná v obchodním rejstříku</p>
+      <p>Stránky vytvořil <a href="https://lukaskoula.com">Lukáš Koula</a> · © {rok} Všechna práva vyhrazena</p>
+    </div>
   </div>
 </footer>
 
@@ -22,8 +25,10 @@ const rok = new Date().getFullYear();
   .logo { display: inline-flex; align-items: center; gap: .4em; font-family: var(--mono); font-weight: 700; font-size: 18px; color: var(--bila); text-decoration: none; }
   .paticka__odkazy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
   .paticka__odkazy > * { display: inline-flex; align-items: center; min-height: 44px; }
-  .paticka__copy a { display: inline-block; padding-block: 12px; }
+  .paticka__copy { display: flex; flex-direction: column; gap: 6px; line-height: 1.6; }
+  .paticka__copy a { display: inline-block; padding-block: 10px; margin-block: -10px; }
   .paticka a:not(.logo) { color: #ddd; }
   .paticka a:hover { color: var(--bila); }
-  .paticka__copy { color: #bbb; margin: 0; flex-basis: 100%; padding-top: 16px; border-top: 1px solid #333; }
+  .paticka__copy { color: #bbb; margin: 0; flex-basis: 100%; padding-top: 16px; border-top: 1px solid #333; font-size: 14px; }
+  .paticka__copy p { margin: 0; }
 </style>
