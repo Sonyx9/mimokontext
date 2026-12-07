@@ -7,6 +7,12 @@ import { grafHlavni } from '../data/seo';
 import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, urlDilu, ytVideo, u, aktivni, vydano } from '../data/podcast';
 
 const posledni = dily[0];
+// Součet délky všech dílů v minutách (přesně z delkaIso, jinak z „41 min“) – s každým novým dílem naroste sám
+const minutyDilu = (d: (typeof dily)[number]) => {
+  const m = d.delkaIso?.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  return m ? Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0) + Number(m[3] ?? 0) / 60 : parseInt(d.delka) || 0;
+};
+const minutCelkem = Math.round(dily.filter((d) => !d.ukazka).reduce((s, d) => s + minutyDilu(d), 0));
 const jsonLd = [grafHlavni()];
 ---
 <Base
@@ -25,7 +31,7 @@ const jsonLd = [grafHlavni()];
           <ul class="dukazy">
             <li><strong>2 500+</strong><span>lidí proškolených v AI</span></li>
             <li><strong>2 pohledy</strong><span>trenér AI a praktik z marketingu</span></li>
-            <li><strong>{vsechnyUseCase.length}</strong><span>use case z praxe</span></li>
+            <li><strong>{minutCelkem}</strong><span>minut podcastu</span></li>
           </ul>
           <div class="platformy">
             <a class="btn btn--yt" href={odkazy.youtubeVidea}><Ikona nazev="youtube" /> Sledovat na YouTube</a>
