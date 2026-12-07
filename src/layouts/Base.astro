@@ -7,6 +7,7 @@ import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { u } from '../data/podcast';
 import { ogObrazek } from '../data/seo';
 
@@ -19,13 +20,69 @@ const indexovat = canonical && !noindex;
 <html lang="cs">
 <head>
   <meta charset="utf-8" />
-  <!-- Google Analytics 4 -->
-  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-9TDPLB8JJR"></script>
+  <!-- Consent Mode v2 + Google Analytics 4 až po souhlasu (vzor lukaskoula.com). Lišta: components/CookieConsent.astro -->
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-9TDPLB8JJR');
+    gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: 'denied', functionality_storage: 'denied', personalization_storage: 'denied',
+      security_storage: 'granted', wait_for_update: 500
+    });
+    gtag('set', 'ads_data_redaction', true);
+    (function () {
+      var GA_ID = 'G-9TDPLB8JJR';
+      var KEY = 'mk_consent', VERSION = 1, MAX_AGE = 1000 * 60 * 60 * 24 * 182; // souhlas platí 6 měsíců; změna VERSION = lišta znovu
+      // GA4 se načte až po souhlasu – před ním ani po odmítnutí neodchází nic (žádné cookieless pingy)
+      var gaLoaded = false;
+      function loadGA() {
+        if (gaLoaded) return; gaLoaded = true;
+        var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+      }
+      function dropCookies(re) {
+        document.cookie.split(';').forEach(function (c) {
+          var n = c.split('=')[0].trim();
+          if (!re.test(n)) return;
+          var h = location.hostname.split('.');
+          for (var i = 0; i < h.length - 1; i++) {
+            var d = h.slice(i).join('.');
+            document.cookie = n + '=; Max-Age=0; path=/; domain=.' + d;
+            document.cookie = n + '=; Max-Age=0; path=/; domain=' + d;
+          }
+          document.cookie = n + '=; Max-Age=0; path=/';
+        });
+      }
+      function apply(c, isUpdate) {
+        var a = c.analytics ? 'granted' : 'denied', m = c.marketing ? 'granted' : 'denied';
+        gtag('consent', 'update', { analytics_storage: a, ad_storage: m, ad_user_data: m, ad_personalization: m });
+        if (c.analytics) loadGA();
+        if (isUpdate && !c.analytics) dropCookies(/^(_ga|_gid|_gat)/);
+        if (isUpdate && !c.marketing) dropCookies(/^(_gcl|_fbp|_fbc)/);
+        dataLayer.push({ event: 'consent_update', consent_analytics: a, consent_marketing: m });
+      }
+      function read() {
+        try {
+          var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (c && c.v === VERSION && Date.now() - c.ts < MAX_AGE) return c;
+        } catch (e) {}
+        return null;
+      }
+      window.mkConsent = {
+        get: read,
+        set: function (analytics, marketing) {
+          var prev = read();
+          var c = { v: VERSION, ts: Date.now(), id: (prev && prev.id) || Math.random().toString(36).slice(2) + Date.now().toString(36), analytics: !!analytics, marketing: !!marketing };
+          try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+          apply(c, true);
+          return c;
+        },
+      };
+      var saved = read();
+      if (saved) apply(saved, false);
+    })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
@@ -56,6 +113,7 @@ const indexovat = canonical && !noindex;
     <slot />
   </main>
   <Footer />
+  <CookieConsent />
 </body>
 </html>
 

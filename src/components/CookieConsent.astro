@@ -1,0 +1,108 @@
+---
+// Cookie lišta (převzatá z lukaskoula.com, upravená pro Mimo kontext).
+// Logika souhlasu (Consent Mode v2, načtení GA4, uložení volby) je v Base.astro → window.mkConsent.
+// Marketingová kategorie zatím není (žádné Google Ads ani Meta) – až bude, přidat přepínač a předat ho do mkConsent.set().
+import { u } from '../data/podcast';
+---
+<div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-title" aria-describedby="cc-desc" hidden>
+  <div class="cc__box">
+    <h2 class="cc__title" id="cc-title">Cookies? Jen s vaším souhlasem.</h2>
+    <p class="cc__text" id="cc-desc">Nezbytné cookies web potřebuje k fungování. Analytické (Google Analytics) spustíme jen tehdy, když je povolíte. Volbu můžete kdykoli změnit v patičce přes „Nastavení cookies“. Více v <a href={u('/cookies/')}>zásadách cookies</a>.</p>
+
+    <div class="cc__prefs" id="cc-prefs" hidden>
+      <div class="cc__cat">
+        <div class="cc__cat-head">
+          <span class="cc__cat-name">Nezbytné</span>
+          <span class="cc__always">Vždy aktivní</span>
+        </div>
+        <p>Uložení vaší volby v prohlížeči a základní fungování webu. Bez nich web nefunguje, proto je nelze vypnout.</p>
+      </div>
+      <div class="cc__cat">
+        <label class="cc__cat-head" for="cc-analytics">
+          <span class="cc__cat-name">Analytické</span>
+          <span class="cc__switch"><input type="checkbox" id="cc-analytics" /><span aria-hidden="true"></span></span>
+        </label>
+        <p>Google Analytics 4 – měření návštěvnosti a toho, které díly a části webu vás zajímají. Pomáhá nám podcast i web zlepšovat.</p>
+      </div>
+    </div>
+
+    <div class="cc__actions">
+      <button type="button" class="btn btn--cerna cc__btn" data-cc="accept">Přijmout vše</button>
+      <button type="button" class="btn btn--cerna cc__btn" data-cc="reject">Odmítnout vše</button>
+      <button type="button" class="cc__link" data-cc="settings" aria-controls="cc-prefs" aria-expanded="false">Nastavení</button>
+      <button type="button" class="btn btn--cerna cc__btn" data-cc="save" hidden>Uložit výběr</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Consent = { analytics: boolean; marketing: boolean };
+  type MkConsent = { get: () => Consent | null; set: (a: boolean, m: boolean) => Consent };
+  const api = (window as unknown as { mkConsent: MkConsent }).mkConsent;
+  const root = document.getElementById('cc')!;
+  const prefs = document.getElementById('cc-prefs')!;
+  const analytics = document.getElementById('cc-analytics') as HTMLInputElement;
+  const btn = (k: string) => root.querySelector<HTMLButtonElement>(`[data-cc="${k}"]`)!;
+
+  const showPrefs = (on: boolean) => {
+    prefs.hidden = !on;
+    btn('save').hidden = !on;
+    btn('settings').hidden = on;
+    btn('settings').setAttribute('aria-expanded', String(on));
+  };
+  const open = (withPrefs: boolean) => {
+    // bez předchozí volby nic předzaškrtnutého (opt-in)
+    analytics.checked = !!api.get()?.analytics;
+    showPrefs(withPrefs);
+    root.hidden = false;
+    // fokus jen při ručním otevření nastavení – v první vrstvě nesmí být žádné tlačítko předvybrané
+    if (withPrefs) analytics.focus({ preventScroll: true });
+  };
+  const close = () => { root.hidden = true; };
+  const choose = (a: boolean) => { api.set(a, false); close(); };
+
+  btn('accept').addEventListener('click', () => choose(true));
+  btn('reject').addEventListener('click', () => choose(false));
+  btn('save').addEventListener('click', () => choose(analytics.checked));
+  btn('settings').addEventListener('click', () => { showPrefs(true); analytics.focus(); });
+
+  // odkazy „Nastavení cookies“ (patička, zásady cookies)
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest('[data-cookie-settings], a[href="#cookie-settings"]');
+    if (!a) return;
+    e.preventDefault();
+    open(true);
+  });
+  if (location.hash === '#cookie-settings') open(true);
+  else if (!api.get()) open(false);
+</script>
+
+<style>
+  .cc[hidden], .cc [hidden] { display: none !important; }
+  /* pevný panel vlevo dole – nic neposouvá */
+  .cc { position: fixed; left: 16px; bottom: 16px; z-index: 1000; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow-y: auto; }
+  .cc__box { background: var(--bila); color: var(--cerna); border: 1.5px solid var(--cerna); border-radius: 12px; box-shadow: 0 12px 34px rgba(0,0,0,.16); padding: 22px; }
+  .cc__title { font-size: 19px; line-height: 1.25; margin: 0 0 10px; }
+  .cc__text { font-size: 14px; line-height: 1.55; margin: 0 0 18px; color: var(--text-2); }
+  .cc__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  /* Přijmout i Odmítnout mají stejnou velikost a výraznost (doporučení ÚOOÚ) */
+  .cc__btn { flex: 1 1 140px; }
+  .cc__link { background: none; border: 0; padding: 10px 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--cerna); text-decoration: underline; cursor: pointer; flex-basis: 100%; text-align: center; }
+  .cc__link:hover { color: var(--text-3); }
+  .cc__prefs { display: grid; gap: 10px; margin: 0 0 18px; }
+  .cc__cat { border: 1px solid var(--linka); border-radius: 8px; padding: 12px 14px; }
+  .cc__cat p { font-size: 13px; line-height: 1.5; margin: 6px 0 0; color: var(--text-2); }
+  .cc__cat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; }
+  label.cc__cat-head { cursor: pointer; }
+  .cc__cat-name { font-weight: 700; font-size: 15px; }
+  .cc__always { font-size: 12px; font-weight: 600; color: var(--text-3); }
+  .cc__switch { position: relative; width: 44px; height: 24px; flex: none; }
+  .cc__switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .cc__switch span { position: absolute; inset: 0; background: #bbb; border-radius: 24px; transition: background .2s; pointer-events: none; }
+  .cc__switch span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: var(--bila); border-radius: 50%; transition: transform .2s; }
+  .cc__switch input:checked + span { background: var(--cerna); }
+  .cc__switch input:checked + span::after { transform: translateX(20px); }
+  .cc__switch input:focus-visible + span { outline: 2px solid var(--cerna); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .cc__switch span, .cc__switch span::after { transition: none; } }
+  @media (max-width: 700px) { .cc { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 70vh; } .cc__box { padding: 16px; } .cc__title { font-size: 17px; } .cc__text { margin-bottom: 14px; } }
+</style>

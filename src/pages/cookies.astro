@@ -1,0 +1,30 @@
+---
+// Zásady cookies. Text: src/data/pages/cookies.html
+// noindex a mimo sitemapu: právní text bez hodnoty pro vyhledávání; je dostupný z lišty a patičky.
+import Base from '../layouts/Base.astro';
+import Lomitka from '../components/Lomitka.astro';
+const html = (await import('../data/pages/cookies.html?raw')).default;
+---
+<Base title="Zásady cookies | Mimo kontext" description="Zásady cookies webu mimokontext.cz: jaké cookies používáme, k čemu slouží a jak souhlas kdykoli změnit nebo odvolat." noindex>
+  <section class="sekce">
+    <div class="wrap pravni">
+      <span class="stitek"><Lomitka /> právní informace</span>
+      <h1>Zásady cookies</h1>
+      <div class="pravni__text" set:html={html} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pravni { max-width: 820px; display: flex; flex-direction: column; gap: 16px; }
+  h1 { margin: 0; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.02em; }
+  .pravni__text { font-size: 16px; line-height: 1.65; color: var(--text-2); }
+  .pravni__text :global(h2) { margin: 32px 0 8px; font-size: 22px; color: var(--cerna); }
+  .pravni__text :global(p) { margin: 0 0 12px; }
+  .pravni__text :global(.tabulka) { overflow-x: auto; margin: 8px 0 16px; border: 1px solid var(--linka); border-radius: 8px; }
+  .pravni__text :global(table) { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+  .pravni__text :global(th), .pravni__text :global(td) { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--linka); }
+  .pravni__text :global(th) { background: var(--pozadi-2); color: var(--cerna); }
+  .pravni__text :global(tr:last-child td) { border-bottom: 0; }
+  .pravni__text :global(.btn) { margin-top: 4px; }
+</style>
