@@ -10,7 +10,6 @@ const rok = new Date().getFullYear();
       <a href={odkazy.youtubeVidea}>YouTube</a>
       {aktivni(odkazy.spotify) ? <a href={odkazy.spotify}>Spotify</a> : <span class="odkaz-brzy" title="Odkaz doplníme">Spotify</span>}
       {aktivni(odkazy.apple) ? <a href={odkazy.apple}>AppleCast</a> : <span class="odkaz-brzy" title="Odkaz doplníme">AppleCast</span>}
-      {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
     </nav>
     <div class="paticka__copy">
       <p>Provozuje Lukáš Koula · Selská&nbsp;612, 460&nbsp;01&nbsp;Liberec · IČO&nbsp;05433835 · neplátce DPH</p>
