@@ -13,8 +13,8 @@ const rok = new Date().getFullYear();
       {odkazy.email && <a href={`mailto:${odkazy.email}`}>{odkazy.email}</a>}
     </nav>
     <div class="paticka__copy">
-      <p>Provozovatel: Lukáš Koula, se sídlem Selská&nbsp;612, 460&nbsp;01 Liberec · IČO&nbsp;05433835 · neplátce DPH · fyzická osoba podnikající podle živnostenského zákona, nezapsaná v obchodním rejstříku</p>
-      <p>Stránky vytvořil <a href="https://lukaskoula.com">Lukáš Koula</a> · © {rok} Všechna práva vyhrazena</p>
+      <p>Provozuje Lukáš Koula · Selská&nbsp;612, 460&nbsp;01&nbsp;Liberec · IČO&nbsp;05433835 · neplátce DPH</p>
+      <p>© {rok} Mimo kontext · web <a href="https://lukaskoula.com">lukaskoula.com</a></p>
     </div>
   </div>
 </footer>
@@ -25,7 +25,7 @@ const rok = new Date().getFullYear();
   .logo { display: inline-flex; align-items: center; gap: .4em; font-family: var(--mono); font-weight: 700; font-size: 18px; color: var(--bila); text-decoration: none; }
   .paticka__odkazy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
   .paticka__odkazy > * { display: inline-flex; align-items: center; min-height: 44px; }
-  .paticka__copy { display: flex; flex-direction: column; gap: 6px; line-height: 1.6; }
+  .paticka__copy { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; line-height: 1.6; }
   .paticka__copy a { display: inline-block; padding-block: 10px; margin-block: -10px; }
   .paticka a:not(.logo) { color: #ddd; }
   .paticka a:hover { color: var(--bila); }
