@@ -5,7 +5,7 @@ export const odkazy = {
   youtube: 'https://www.youtube.com/@mimo-kontext',
   youtubeVidea: 'https://www.youtube.com/@mimo-kontext/videos', // přehled všech dílů na kanálu
   spotify: 'https://open.spotify.com/show/5NKwsUkSaiZoWfsCTqbshg', // celý podcast na Spotify
-  apple: '#', // ❓ URL podcastu na Apple Podcasts (podcasts.apple.com/…) – dokud chybí, tlačítko je neaktivní
+  apple: 'https://podcasts.apple.com/us/podcast/mimo-kontext/id6843495482', // celý podcast na Apple Podcasts
   email: 'lukas.koula@gmail.com', // kontakt (Navrhni téma → mailto)
 };
 
