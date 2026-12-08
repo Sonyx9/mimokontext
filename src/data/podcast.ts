@@ -41,6 +41,7 @@ export const dily: Dil[] = [
     slug: '01-vibe-coding-hrbitov',
     youtubeId: 'YRVvaLZGeJM',
     spotify: 'https://open.spotify.com/episode/1rZkJjMHLJoESiCtlvDM4h',
+    apple: 'https://podcasts.apple.com/us/podcast/ai-appky-kter%C3%A9-nakonec-nahradil-s%C3%A1m-claude-1/id6843495482?i=1000806348765',
     nazev: 'Vibe coding hřbitov: AI appky, které nakonec nahradil sám Claude',
     datum: '2026-12-08',
     zverejneni: '2026-12-08T10:00:00+01:00', // do 8. 12. 10:00 má díl jen předběžnou stránku „připravujeme“ (noindex) a z HP na ni nevede odkaz – web se v tu dobu sám přestaví (.github/workflows/deploy.yml, cron)
