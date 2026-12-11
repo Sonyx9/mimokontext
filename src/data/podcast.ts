@@ -135,6 +135,9 @@ export const dily: Dil[] = [
   },
 ];
 
+// Vždy od nejnovějšího (HP, předchozí/další díl na podstránce) – nezáleží na pořadí zápisu výše
+dily.sort((a, b) => b.datum.localeCompare(a.datum));
+
 export const hoste = [
   { jmeno: 'Lukáš Koula', popis: 'PPC, SEO, měření, weby a Shoptet – AI v praxi marketéra.', web: 'https://lukaskoula.com', webLabel: 'lukaskoula.com', linkedin: 'https://www.linkedin.com/in/lukaskoula/', foto: 'img/lukas-koula.webp' },
   { jmeno: 'Radek Moťka', popis: 'AI trenér a lektor – „Učím firmy a lidi myslet s AI, ne jak promptovat.“', web: 'https://radekmotka.cz', webLabel: 'radekmotka.cz', linkedin: 'https://www.linkedin.com/in/radekmotka/', foto: 'img/radek-motka.webp' },

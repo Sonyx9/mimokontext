@@ -6,7 +6,7 @@ import Ikona from '../components/Ikona.astro';
 import { grafHlavni } from '../data/seo';
 import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, urlDilu, ytVideo, u, aktivni, vydano } from '../data/podcast';
 
-const posledni = dily[0];
+const posledni = dily.find(vydano) ?? dily[0]; // nejnovější VYDANÝ díl (připravovaný se v hero ukáže až po zveřejnění)
 // Součet délky všech dílů v minutách (přesně z delkaIso, jinak z „41 min“) – s každým novým dílem naroste sám
 const minutyDilu = (d: (typeof dily)[number]) => {
   const m = d.delkaIso?.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
