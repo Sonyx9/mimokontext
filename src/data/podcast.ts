@@ -9,7 +9,7 @@ export const odkazy = {
   email: 'lukas.koula@gmail.com', // kontakt (Navrhni téma → mailto)
 };
 
-export const frekvence = 'každých 14 dní'; // ❓ 7 / 14 dní
+export const frekvence = 'každý týden';
 
 export type Kapitola = { cas: string; nazev: string };
 export type UseCase = { nazev: string; kdo: string; nastroje: string; vysledek: 'povedlo' | 'slepa'; cas?: string };
@@ -77,6 +77,48 @@ export const dily: Dil[] = [
       { nazev: 'Moneydesk – vlastní aplikace na fakturaci', kdo: 'Lukáš', nastroje: 'vlastní aplikace → Claude (schedule)', vysledek: 'slepa', cas: '24:34' },
       { nazev: 'Návrhy optimalizace Google Ads přes API', kdo: 'Lukáš', nastroje: 'Claude Cowork, Google Ads API, Ahrefs', vysledek: 'povedlo', cas: '25:30' },
       { nazev: 'Účetnictví a faktury místo placené aplikace', kdo: 'Radek', nastroje: 'Claude, Fakturoid, MCP', vysledek: 'povedlo', cas: '30:15' },
+    ],
+  },
+  {
+    cislo: '02',
+    slug: '02-ai-asistenti-klice-od-vseho',
+    nazev: 'AI asistenti chtějí klíče od všeho. A proč AI neděkujeme',
+    datum: '2026-12-15',
+    zverejneni: '2026-12-15T10:00:00+01:00', // do 15. 12. 10:00 jen předběžná stránka (noindex), web se sám přestaví cronem
+    delka: '35 min',
+    delkaIso: 'PT35M9S',
+    temata: ['AI & agenti', 'Automatizace'],
+    shrnuti: 'Děkovat AI, nebo jí přikazovat? Skill na rodokmeny, který vzal práci genealogovi, AI asistenti Dot, Muse a Grok bot, kteří chtějí klíče od všeho, a proč modelům věci zakazovat.',
+    popis: [
+      'Děkujete ChatGPT? Ve druhém dílu podcastu Mimo kontext řešíme, jestli má smysl AI prosit a děkovat, nebo jí rovnou přikazovat. A co nejčastěji brzdí AI ve firmách: strach o práci, o know-how a přísné firemní směrnice kvůli AI Actu.',
+      'Pak příběh, který nás oba zarazil: skill na rodokmeny zvládl za 12 hodin devět generací a genealog, se kterým Radek seděl v sauně, od té doby nemá jedinou zakázku. Je to konec oboru, nebo příležitost prodávat validaci místo rešerše?',
+      'V druhé půlce zkoušíme AI asistenty Dot od OpenAI, Muse od Mety, Grok bot i Hermes na prázdném počítači. Umí skvělé věci, ale chtějí klíče od všech vašich trezorů. Na konci výhled na rok 2027, kdy podle nás začne mizet chatovací okýnko, a studie Anthropicu, proč modelům věci zakazovat, místo abyste je prosili.',
+    ],
+    kapitoly: [
+      { cas: '00:00', nazev: 'Úvod: Kolega děkuje Claudovi' },
+      { cas: '00:16', nazev: 'Děkovat AI, nebo jí přikazovat?' },
+      { cas: '03:35', nazev: 'Co brzdí AI ve firmách: strach, know-how a AI Act' },
+      { cas: '05:06', nazev: 'Jeden chat na všechno' },
+      { cas: '06:33', nazev: 'Od sdíleného předplatného za 20 dolarů po Claude za 100' },
+      { cas: '10:35', nazev: 'Lovable a spol.: zbytečné pro bublinu, užitečné pro 95 % lidí' },
+      { cas: '13:15', nazev: 'Skill na rodokmeny: 12 hodin a devět generací' },
+      { cas: '15:48', nazev: 'Genealog, kterému AI vzala práci' },
+      { cas: '16:40', nazev: 'Historie skautingu za čtyři dny' },
+      { cas: '19:00', nazev: 'AI jako příležitost: prodávejte validaci' },
+      { cas: '21:30', nazev: 'AI asistenti Dot, Muse a Grok bot: za jakou cenu?' },
+      { cas: '25:54', nazev: 'Hermes na prázdném počítači' },
+      { cas: '27:28', nazev: 'Bezpečnost: klíče od všech trezorů' },
+      { cas: '31:57', nazev: '2027: konec chatovacího okýnka' },
+      { cas: '33:02', nazev: 'Studie Anthropicu: modelům věci zakazujte' },
+      { cas: '34:35', nazev: 'Závěr: je to lopata' },
+    ],
+    nastroje: ['Claude', 'Claude Code', 'ChatGPT Dot', 'Meta Muse', 'Grok', 'Hermes', 'Kling', 'Lovable', 'Codex'],
+    useCase: [
+      { nazev: 'Video kreativy do reklam přes Kling a MCP konektor', kdo: 'Lukáš', nastroje: 'Claude, Kling, MCP', vysledek: 'povedlo', cas: '09:56' },
+      { nazev: 'Rodokmen do roku 1778 přes skill (3 nezávislá kola, 12 hodin)', kdo: 'Radek', nastroje: 'Claude Code, skill na rodokmeny', vysledek: 'povedlo', cas: '13:30' },
+      { nazev: 'Historie skautingu v Liberci od roku 1911 za čtyři dny', kdo: 'Lukáš', nastroje: 'Claude, vlastní skill, digitalizované archivy', vysledek: 'povedlo', cas: '16:40' },
+      { nazev: 'Dot jako osobní asistent – zatím bez use case', kdo: 'Lukáš', nastroje: 'ChatGPT Dot', vysledek: 'slepa', cas: '25:02' },
+      { nazev: 'Hermes na vyčištěném počítači: průzkumy cen a zmínky o značce na Telegram', kdo: 'Lukáš', nastroje: 'Hermes, Telegram', vysledek: 'povedlo', cas: '25:54' },
     ],
   },
 ];
