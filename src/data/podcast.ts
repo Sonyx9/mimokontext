@@ -84,6 +84,7 @@ export const dily: Dil[] = [
   {
     cislo: '02',
     slug: '02-ai-asistenti-klice-od-vseho',
+    youtubeId: 'Rr6lYHoIxsA',
     nazev: 'AI asistenti chtějí klíče od všeho. A proč AI neděkujeme',
     datum: '2026-12-15',
     zverejneni: '2026-12-15T10:00:00+01:00', // do 15. 12. 10:00 jen předběžná stránka (noindex), web se sám přestaví cronem
