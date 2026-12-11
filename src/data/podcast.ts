@@ -30,6 +30,8 @@ export type Dil = {
   kapitoly: Kapitola[];
   nastroje: string[];
   useCase: UseCase[];
+  odkazy?: { nazev: string; url: string }[]; // „Zmíněno v dílu“
+  nahled?: string; // vlastní náhledovka v public/, např. 'img/dily/02-….jpg' (1280×720) – má přednost před náhledem z YouTube
   ukazka?: boolean;
 };
 
@@ -111,6 +113,16 @@ export const dily: Dil[] = [
       { cas: '31:57', nazev: '2027: konec chatovacího okýnka' },
       { cas: '33:02', nazev: 'Studie Anthropicu: modelům věci zakazujte' },
       { cas: '34:35', nazev: 'Závěr: je to lopata' },
+    ],
+    nahled: 'img/dily/02-ai-asistenti-klice-od-vseho.jpg',
+    odkazy: [
+      { nazev: 'Rodokmen pomocí AI – návod na ejaj.cz', url: 'https://www.ejaj.cz/clanky/rodokmen-pomoci-ai/' },
+      { nazev: 'Skill na rodokmeny (GitHub)', url: 'https://github.com/sarsonj/rodokmen-skill' },
+      { nazev: 'Ve jménu lilie – historie skautingu v Liberci', url: 'https://memoriaeloci.cz/ve-jmenu-lilie/' },
+      { nazev: 'Studie Anthropicu o únicích ze sandboxu (Siren)', url: 'https://safeguards.anthropic.com/2026/siren/' },
+      { nazev: 'OpenAI dots', url: 'https://openai.com/index/introducing-dots/' },
+      { nazev: 'Meta Muse', url: 'https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/' },
+      { nazev: 'Hermes Agent (Nous Research)', url: 'https://hermes-agent.nousresearch.com/' },
     ],
     nastroje: ['Claude', 'Claude Code', 'ChatGPT Dot', 'Meta Muse', 'Grok', 'Hermes', 'Kling', 'Lovable', 'Codex'],
     useCase: [

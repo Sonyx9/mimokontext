@@ -113,6 +113,12 @@ const jsonLd: object[] = [{
         <h2 class="h2c"><Lomitka /> o dílu</h2>
         <div class="popis">{d.popis.map((p) => <p>{p}</p>)}</div>
         {d.nastroje.length > 0 && <p class="nastroje"><strong>Zmíněné nástroje:</strong> {d.nastroje.join(' · ')}</p>}
+        {d.odkazy && d.odkazy.length > 0 && (
+          <div class="odkazy">
+            <h3>Zmíněno v dílu</h3>
+            <ul>{d.odkazy.map((o) => <li><a href={o.url} target="_blank" rel="noopener">{o.nazev} ↗</a></li>)}</ul>
+          </div>
+        )}
       </div>
     </section>
   )}
@@ -208,6 +214,10 @@ const jsonLd: object[] = [{
   .nastroje { margin: 0; color: var(--text-2); }
   .popis { font-size: 18px; line-height: 1.65; color: #222; }
   .popis p { margin: 0 0 14px; }
+  .odkazy { margin-top: 22px; }
+  .odkazy h3 { margin: 0 0 8px; font-size: 17px; }
+  .odkazy ul { margin: 0; padding-left: 20px; }
+  .odkazy li { margin: 4px 0; }
   .uc { background: var(--pozadi-2); }
 
   .prepis-wrap { display: flex; flex-direction: column; gap: 24px; max-width: calc(760px + 64px); }

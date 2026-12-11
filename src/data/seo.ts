@@ -48,4 +48,4 @@ export const grafHlavni = () => ({
 });
 
 export const urlAbs = (d: Dil) => abs(`/dily/${d.slug}/`);
-export const obrazekDilu = (d: Dil) => d.youtubeId ? `https://i.ytimg.com/vi/${d.youtubeId}/maxresdefault.jpg` : ogObrazek;
+export const obrazekDilu = (d: Dil) => d.nahled ? abs('/' + d.nahled) : d.youtubeId ? `https://i.ytimg.com/vi/${d.youtubeId}/maxresdefault.jpg` : ogObrazek;
