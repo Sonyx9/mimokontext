@@ -84,7 +84,7 @@ export const dily: Dil[] = [
   {
     cislo: '02',
     slug: '02-ai-asistenti-klice-od-vseho',
-    youtubeId: 'Rr6lYHoIxsA',
+    youtubeId: 'ScNsBcSpENU',
     spotify: 'https://open.spotify.com/episode/7FxVK2pecPrfawNA16p3ny',
     nazev: 'AI asistenti chtějí klíče od všeho. A proč AI neděkujeme',
     datum: '2026-12-15',
