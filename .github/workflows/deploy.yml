@@ -11,6 +11,8 @@ on:
     - cron: '30 9 8 12 *'
     - cron: '2 9 15 12 *'   # díl 02 – úterý 15. 12. 10:00
     - cron: '30 9 15 12 *'
+    - cron: '2 9 22 12 *'   # díl 03 – pondělí 22. 12. 10:00
+    - cron: '30 9 22 12 *'
 
 permissions:
   contents: read

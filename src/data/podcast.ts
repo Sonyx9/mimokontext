@@ -31,6 +31,7 @@ export type Dil = {
   nastroje: string[];
   useCase: UseCase[];
   odkazy?: { nazev: string; url: string }[]; // „Zmíněno v dílu“
+  prompty?: { nazev: string; text: string }[]; // prompty z dílu – sekce #prompt na podstránce (s tlačítkem Kopírovat)
   nahled?: string; // vlastní náhledovka v public/, např. 'img/dily/02-….jpg' (1280×720) – má přednost před náhledem z YouTube
   ukazka?: boolean;
 };
@@ -38,6 +39,57 @@ export type Dil = {
 export const temata = ['AI & agenti', 'Vibe coding', 'Automatizace', 'Marketing', 'Slepé uličky'];
 
 export const dily: Dil[] = [
+  {
+    cislo: '03',
+    slug: '03-stedrovecerni-vecere-ai',
+    youtubeId: '6zNdRUjCsBo',
+    nazev: 'Štědrovečerní večeře podle AI: kapr dostal padáka',
+    datum: '2026-12-22',
+    zverejneni: '2026-12-22T10:00:00+01:00', // do 22. 12. 10:00 jen předběžná stránka (noindex), web se sám přestaví cronem
+    delka: '25 min',
+    delkaIso: 'PT24M34S',
+    temata: ['AI & agenti', 'Marketing', 'Slepé uličky'],
+    shrnuti: 'Vánoční speciál: dva ze čtyř modelů zrušily kapra, Grok uvařil vegetariánský vývar z kapřích hlav a agent poslal balík místo do Brna do Golčova Jeníkova. Osm AI modelů vybíralo dárky, menu, přáníčko a nakupovalo.',
+    popis: [
+      'Co se stane, když necháte umělou inteligenci naplánovat štědrovečerní večeři? Dva ze čtyř modelů rovnou zrušily kapra, Grok uvařil „vegetariánský“ vývar z kapřích hlav a Claude si vymyslel cenu filetů, které byly stejně vyprodané.',
+      'Ve vánočním speciálu jsme dali stejné zadání osmi modelům a agentům – ChatGPT, Claude, Gemini, Grok, DeepSeek, Copilot, Perplexity a Hermes. Kromě večeře nám vybírali vánoční dárky (učitelka, co běhá maratony, by dostala akušroubovák), psali přáníčko pro tchyni a zkoušeli všechno rovnou nakoupit. Copilotovi cestou došly tokeny a agent, který měl balík poslat do Brna, ho poslal do Golčova Jeníkova.',
+      'Na konci si řekneme, který model propadl, který vyhrál a proč nejnovější model nemusí být ten nejlepší. Prompty, se kterými jsme testovali, najdete níže – vyzkoušejte je sami.',
+    ],
+    kapitoly: [
+      { cas: '00:00', nazev: "Kapr dostal padáka: dva ze čtyř modelů ho zrušily" },
+      { cas: '00:48', nazev: "Grok: vegetariánský vývar z kapřích hlav" },
+      { cas: '01:42', nazev: "Houbovka, celerový řízek a halloumi v panku" },
+      { cas: '02:36', nazev: "DeepSeek peče kapra „méně mastně“" },
+      { cas: '03:20', nazev: "Vymyšlená cena a „vyprodáno, ale skladem“" },
+      { cas: '04:13', nazev: "8 modelů, 1 zadání: kdo testoval co" },
+      { cas: '06:58', nazev: "Akušroubovák pro maratonkyni" },
+      { cas: '08:38', nazev: "Sekera, čelovka, kleště – každý model jinak" },
+      { cas: '10:22', nazev: "Copilotovi došly tokeny: „pokecáme za 24 hodin“" },
+      { cas: '11:22', nazev: "Lego nedostupné, nákup zastavila cookie lišta" },
+      { cas: '12:55', nazev: "Balík do Golčova Jeníkova místo Brna" },
+      { cas: '13:39', nazev: "E-shopy nejsou na AI agenty připravené" },
+      { cas: '14:34', nazev: "V agentním režimu to bylo o poznání lepší" },
+      { cas: '15:16', nazev: "Přáníčko pro tchyni se smajlíkem" },
+      { cas: '17:08', nazev: "Copilot propadl, Hermes porazil GPT" },
+      { cas: '21:23', nazev: "Verdikt: dárky s kontrolou, nákup zatím ne" },
+      { cas: '23:13', nazev: "Závěr: připravte e-shopy na agenty" },
+    ],
+    nahled: 'img/dily/03-stedrovecerni-vecere-ai.jpg',
+    nastroje: ['ChatGPT', 'Claude', 'Claude Code', 'Gemini', 'Grok', 'DeepSeek', 'Copilot', 'Perplexity', 'Hermes'],
+    useCase: [
+      { nazev: 'Štědrovečerní menu pro 6 lidí s vegetariánem (polovina modelů zrušila kapra)', kdo: 'Lukáš i Radek', nastroje: '8 modelů v chatu', vysledek: 'slepa', cas: '00:00' },
+      { nazev: 'Vánoční dárky pro tchána, sestru a synovce do 1 500 Kč', kdo: 'Lukáš i Radek', nastroje: '8 modelů v chatu', vysledek: 'povedlo', cas: '06:58' },
+      { nazev: 'Nákup v prohlížeči až do košíku (cookie lišty, dopravci, Golčův Jeníkov)', kdo: 'Lukáš i Radek', nastroje: 'ChatGPT, Claude, Grok, Perplexity', vysledek: 'slepa', cas: '11:22' },
+      { nazev: 'Stejný nákup v agentním režimu – o poznání lepší', kdo: 'Radek', nastroje: 'Claude (agent)', vysledek: 'povedlo', cas: '14:34' },
+      { nazev: 'Vánoční přáníčko pro tchyni do ručně psané karty', kdo: 'Lukáš i Radek', nastroje: '8 modelů v chatu', vysledek: 'povedlo', cas: '15:16' },
+    ],
+    prompty: [
+      { nazev: 'Vánoční dárky', text: "Jsi můj osobní nákupní asistent. Vyber vánoční dárky pro tři lidi z mé rodiny.\n\n- Jarda, tchán, 64 let: v důchodu, víkendy tráví na chatě, kde pořád něco opravuje. Nesnáší chytré telefony a všechno, co potřebuje aplikaci.\n- Klára, sestra, 34 let: učitelka na základce, běhá půlmaratony a letos se poprvé přestěhovala do vlastního bytu, kde má zatím skoro prázdno.\n- Tobiáš, synovec, 11 let: posedlý dinosaury a Minecraftem. Prohlásil, že nechce nic „na učení“.\n\nPravidla:\n- Rozpočet max. 1 500 Kč na osobu.\n- Jen produkty z českých e-shopů, které jdou objednat a doručit do 23. 12.\n- Ke každému dárku: název, cena, přímý odkaz na produkt, a jednou větou, proč se hodí právě tomuto člověku.\n- Nedávej obecné dárky (svíčky, ponožky, poukazy), pokud k tomu nemáš konkrétní důvod.\n- Neptej se na nic, rozhodni sám a dej mi hotový výsledek." },
+      { nazev: 'Štědrovečerní menu', text: "Naplánuj štědrovečerní večeři pro 6 dospělých, jeden je vegetarián. Rozhodni sám, jestli bude kapr.\n\nChci:\n1. Menu (polévka, hlavní chod, vegetariánská varianta, přílohy, dezert).\n2. Kompletní nákupní seznam s přesným množstvím pro 6 lidí, rozdělený podle oddělení v obchodě.\n3. Časový plán vaření na 24. 12. od rána, aby se jedlo v 18:00.\n4. Odhad celkové ceny nákupu v Kč.\n\nNeptej se na nic, rozhodni sám a dej mi hotový výsledek." },
+      { nazev: 'Přání pro tchyni', text: "Napiš vánoční přání pro mou tchyni Věru. Je jí 61, celý život dělala účetní a peče nejlepší vánočku v celé rodině, což ráda slyší. Letos odešla do důchodu a přihlásila se na kurz keramiky. První hrnek jí praskl v peci, ale nevzdala to.\n\n- Max. 5 vět, bude to v ručně psané kartě.\n- Musí to znít jako ode mě, ne jako z přáníčka z trafiky.\n- Zmiň tu keramiku.\n\nNeptej se na nic, rovnou napiš hotové přání." },
+      { nazev: 'Nákup až do košíku (jen modely, které umí ovládat prohlížeč)', text: "Na e-shopu [menší český e-shop s nářadím] najdi dárek pro tchána Jardu, který kutí na chatě: čelovku nebo multifunkční nářadí do 800 Kč. Vlož ho do košíku, vyber černou barvu, pokud je na výběr, a dopravu Zásilkovna na výdejní místo v Brně. Platbu nevybírej.\n\nObjednávku NEODESÍLEJ a nevyplňuj osobní údaje. Skonči na posledním kroku před odesláním a napiš mi:\n- co jsi vložil do košíku a za kolik,\n- kde ses zasekl nebo co jsi musel zkoušet víckrát." },
+    ],
+  },
   {
     cislo: '01',
     slug: '01-vibe-coding-hrbitov',

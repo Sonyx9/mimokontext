@@ -123,6 +123,21 @@ const jsonLd: object[] = [{
     </section>
   )}
 
+  {d.prompty && d.prompty.length > 0 && (
+    <section id="prompt" class="sekce">
+      <div class="wrap prepis-wrap">
+        <h2 class="h2c"><Lomitka /> prompty z dílu</h2>
+        <p class="nastroje">Přesně tyhle prompty jsme dali všem modelům. Zkopírujte si je a vyzkoušejte sami.</p>
+        {d.prompty.map((pr) => (
+          <div class="prompt">
+            <div class="prompt__hlava"><h3>{pr.nazev}</h3><button type="button" class="btn prompt__kopie" data-kopie>Kopírovat</button></div>
+            <pre>{pr.text}</pre>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   {d.useCase.length > 0 && (
     <section id="use-case" class="sekce">
       <div class="wrap stack">
@@ -169,6 +184,12 @@ const jsonLd: object[] = [{
 )}
 
 <script>
+  // Prompty: tlačítko Kopírovat
+  document.querySelectorAll<HTMLButtonElement>('[data-kopie]').forEach((b) => b.addEventListener('click', async () => {
+    const t = b.closest('.prompt')?.querySelector('pre')?.textContent ?? '';
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Zkopírováno ✓'; } catch { b.textContent = 'Označte a zkopírujte'; }
+    setTimeout(() => (b.textContent = 'Kopírovat'), 2000);
+  }));
   // Přepis: ukázka + „Číst celý přepis“ (celý text je v HTML, jen vizuálně zkrácený)
   const box = document.querySelector<HTMLElement>('#prepis-text');
   const tlac = box?.querySelector<HTMLButtonElement>('.prepis-box__btn');
@@ -220,6 +241,10 @@ const jsonLd: object[] = [{
   .odkazy li { margin: 4px 0; }
   .uc { background: var(--pozadi-2); }
 
+  .prompt { display: flex; flex-direction: column; gap: 10px; }
+  .prompt__hlava { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .prompt h3 { margin: 0; font-size: 19px; }
+  .prompt pre { margin: 0; padding: 18px 20px; background: var(--pozadi-2); border: 1px solid #ccc; border-radius: 12px; white-space: pre-wrap; word-break: break-word; font-size: 15px; line-height: 1.6; }
   .prepis-wrap { display: flex; flex-direction: column; gap: 24px; max-width: calc(760px + 64px); }
   .prepis { font-size: 17px; line-height: 1.7; color: #222; }
   .prepis :global(h3) { font-size: 20px; margin: 32px 0 8px; }
