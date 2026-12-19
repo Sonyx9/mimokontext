@@ -43,6 +43,7 @@ export const dily: Dil[] = [
     cislo: '03',
     slug: '03-stedrovecerni-vecere-ai',
     youtubeId: '6zNdRUjCsBo',
+    spotify: 'https://open.spotify.com/episode/2hYEh19eSBHG4mXOyoBnpV',
     nazev: 'Štědrovečerní večeře podle AI: kapr dostal padáka',
     datum: '2026-12-22',
     zverejneni: '2026-12-22T10:00:00+01:00', // do 22. 12. 10:00 jen předběžná stránka (noindex), web se sám přestaví cronem
