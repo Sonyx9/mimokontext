@@ -71,7 +71,7 @@ export const dily: Dil[] = [
       { cas: '14:34', nazev: "V agentním režimu to bylo o poznání lepší" },
       { cas: '15:16', nazev: "Přáníčko pro tchyni se smajlíkem" },
       { cas: '17:08', nazev: "Copilot propadl, Hermes porazil GPT" },
-      { cas: '21:23', nazev: "Verdikt: dárky s kontrolou, nákup zatím ne" },
+      { cas: '21:24', nazev: "Verdikt: dárky s kontrolou, nákup zatím ne" },
       { cas: '23:13', nazev: "Závěr: připravte e-shopy na agenty" },
     ],
     nahled: 'img/dily/03-stedrovecerni-vecere-ai.jpg',
