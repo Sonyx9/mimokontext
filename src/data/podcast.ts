@@ -182,6 +182,7 @@ export const dily: Dil[] = [
     cislo: '02',
     slug: '02-ai-asistenti-klice-od-vseho',
     youtubeId: 'ScNsBcSpENU',
+    apple: 'https://podcasts.apple.com/us/podcast/claude-ud%C4%9Blal-rodokmen-za-12-hodin-genealog-od-t%C3%A9-doby/id6843495482?i=1000807606520',
     spotify: 'https://open.spotify.com/episode/7FxVK2pecPrfawNA16p3ny',
     nazev: 'Claude udělal rodokmen za 12 hodin. Genealog od té doby nemá jedinou zakázku',
     datum: '2026-12-15',
@@ -247,6 +248,12 @@ export const hoste = [
 export const vsechnyUseCase = dily.flatMap((d) => d.useCase.map((u) => ({ ...u, dil: d.cislo, slug: d.slug })));
 // Odkaz v rámci webu – počítá s případným `base` v astro.config.mjs
 // Odkaz je vyplněný (ne „#“ ani prázdný) – jinak se zobrazí jako neaktivní
+// Kdy díl vyjde, česky: '29. 12. v 10:00' (bez zverejneni jen datum)
+export const vyjde = (d: Dil) => {
+  const k = new Date(d.zverejneni ?? `${d.datum}T00:00:00+01:00`);
+  const dt = k.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', timeZone: 'Europe/Prague' });
+  return d.zverejneni ? `${dt} v ${k.toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' })}` : dt;
+};
 export const aktivni = (href?: string) => !!href && href !== '#';
 // Díl už vyšel (čas zveřejnění <= čas buildu) – jen vydané díly mají podstránku
 export const vydano = (d: Dil) => new Date(d.zverejneni ?? `${d.datum}T00:00:00+01:00`) <= new Date();

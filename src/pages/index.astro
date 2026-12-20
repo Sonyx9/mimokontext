@@ -4,7 +4,7 @@ import Lomitka from '../components/Lomitka.astro';
 import YouTube from '../components/YouTube.astro';
 import Ikona from '../components/Ikona.astro';
 import { grafHlavni } from '../data/seo';
-import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, urlDilu, ytVideo, u, aktivni, vydano } from '../data/podcast';
+import { dily, hoste, temata, odkazy, frekvence, vsechnyUseCase, datumCz, urlDilu, ytVideo, u, aktivni, vydano, vyjde } from '../data/podcast';
 
 const posledni = dily.find(vydano) ?? dily[0]; // nejnovější VYDANÝ díl (připravovaný se v hero ukáže až po zveřejnění)
 // Součet délky všech dílů v minutách (přesně z delkaIso, jinak z „41 min“) – s každým novým dílem naroste sám
@@ -92,14 +92,16 @@ const jsonLd = [grafHlavni()];
                 <p class="dil__popis">{d.shrnuti}</p>
               </div>
               <div class="dil__akce">
-                {vydano(d) && <a class="btn btn--cerna btn--male" href={urlDilu(d)}>Detail dílu</a>}
-                <div class="dil__ikony">
+                {vydano(d)
+                  ? <a class="btn btn--cerna btn--male" href={urlDilu(d)}>Detail dílu</a>
+                  : <span class="btn btn--male dil__vyjde">Vyjde {vyjde(d)}</span>}
+                {vydano(d) && <div class="dil__ikony">
                 <a class="btn btn--yt btn--male btn--ikona" href={ytVideo(d)} aria-label={`Díl ${d.cislo} na YouTube`} title="Pustit díl na YouTube"><Ikona nazev="youtube" /></a>
                 {aktivni(d.spotify) && <a class="btn btn--male btn--ikona" href={d.spotify} aria-label={`Díl ${d.cislo} na Spotify`} title="Pustit díl na Spotify"><Ikona nazev="spotify" /></a>}
-                {aktivni(d.apple)
-                  ? <a class="btn btn--male btn--ikona" href={d.apple} aria-label={`Díl ${d.cislo} v AppleCast`} title="Pustit díl v AppleCast"><Ikona nazev="apple" /></a>
+                {aktivni(d.apple || odkazy.apple)
+                  ? <a class="btn btn--male btn--ikona" href={d.apple || odkazy.apple} aria-label={`Díl ${d.cislo} v AppleCast`} title="Pustit díl v AppleCast"><Ikona nazev="apple" /></a>
                   : <span class="btn btn--male btn--ikona btn--brzy" title="AppleCast – odkaz doplníme" aria-label="AppleCast – odkaz doplníme"><Ikona nazev="apple" /></span>}
-                </div>
+                </div>}
               </div>
             </article>
           ))}
@@ -250,7 +252,8 @@ const jsonLd = [grafHlavni()];
   .dil__akce { align-self: center; }
   .dil__akce .btn--ikona { width: 64px; height: 64px; min-height: 64px; border-radius: 12px; }
   .dil__akce :global(.ikona) { width: 34px; height: 34px; }
-  .dil__ikony { display: flex; gap: 8px; } /* ikonky platforem vedle sebe */
+  .dil__ikony { display: flex; gap: 8px; }
+  .dil__vyjde { cursor: default; border: 2px solid var(--limetka); font-family: var(--mono); font-weight: 700; } /* ikonky platforem vedle sebe */
   @media (max-width: 760px) {
     .dil { grid-template-columns: auto 1fr; }
     .dil__cislo { font-size: 20px; }
