@@ -43,6 +43,7 @@ export const dily: Dil[] = [
     cislo: '04',
     slug: '04-ai-2027-predikce',
     youtubeId: 'z8KIfNJJxI8',
+    spotify: 'https://open.spotify.com/episode/6l50ZWbhGiLFdQtTswi0Vj',
     nazev: 'AI slop, AI agenti a konec WordPressu: predikce na rok 2027',
     datum: '2026-12-29',
     zverejneni: '2026-12-29T10:00:00+01:00', // do 29. 12. 10:00 jen předběžná stránka (noindex), web se sám přestaví cronem
